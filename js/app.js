@@ -29,26 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ------------------------------------------------------------------------
-  // 2. Terminal Install Command Copy to Clipboard
-  // ------------------------------------------------------------------------
-  const btnCopyCmd = document.getElementById('btnCopyCmd');
-  const copyIcon = document.getElementById('copyIcon');
-  const terminalCmdText = document.getElementById('terminalCmdText');
-
-  if (btnCopyCmd && terminalCmdText) {
-    btnCopyCmd.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(terminalCmdText.textContent.trim());
-        if (copyIcon) copyIcon.className = 'fa-solid fa-check text-emerald';
-        setTimeout(() => {
-          if (copyIcon) copyIcon.className = 'fa-regular fa-copy';
-        }, 2000);
-      } catch (err) {
-        console.log('Clipboard access fallback', err);
-      }
-    });
-  }
 
   // ------------------------------------------------------------------------
   // 3. Mobile Navigation Drawer
