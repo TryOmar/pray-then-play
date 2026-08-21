@@ -526,7 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let html = `
       <div class="flow-step">
         <span class="flow-time">${formatTime(now)}</span>
-        <span class="flow-desc">🎮 Gaming Session Starts (Safe to queue)</span>
+        <span class="flow-desc"><i class="fa-solid fa-gamepad text-emerald"></i> Gaming Session Starts (Safe to queue)</span>
       </div>
     `;
 
@@ -538,11 +538,11 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="flow-step prayer">
           <span class="flow-time text-amber font-bold">${formatTime(prayerTime)}</span>
-          <span class="flow-desc text-amber">🕌 Asr Prayer Break (Wudu & Salah - 15m)</span>
+          <span class="flow-desc text-amber"><i class="fa-solid fa-mosque text-amber"></i> Asr Prayer Break (Wudu & Salah - 15m)</span>
         </div>
         <div class="flow-step">
           <span class="flow-time">${formatTime(resumeTime)}</span>
-          <span class="flow-desc">⚔️ Resume Gaming Window (Ranked matches unlocked)</span>
+          <span class="flow-desc"><i class="fa-solid fa-play text-cyan"></i> Resume Gaming Window (Ranked matches unlocked)</span>
         </div>
       `;
     }
@@ -553,11 +553,11 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="flow-step prayer">
           <span class="flow-time text-amber font-bold">${formatTime(maghribTime)}</span>
-          <span class="flow-desc text-amber">🕌 Maghrib Prayer Break (15m)</span>
+          <span class="flow-desc text-amber"><i class="fa-solid fa-mosque text-amber"></i> Maghrib Prayer Break (15m)</span>
         </div>
         <div class="flow-step">
           <span class="flow-time">${formatTime(resumeMaghrib)}</span>
-          <span class="flow-desc">🎮 Resume Gaming Session</span>
+          <span class="flow-desc"><i class="fa-solid fa-gamepad text-emerald"></i> Resume Gaming Session</span>
         </div>
       `;
     }
@@ -565,7 +565,7 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `
       <div class="flow-step" style="border-left-color: var(--cyan-400);">
         <span class="flow-time text-cyan font-bold">${formatTime(end)}</span>
-        <span class="flow-desc text-cyan">🏁 Session Concludes (Total: ${hours}h with all prayers on time)</span>
+        <span class="flow-desc text-cyan"><i class="fa-solid fa-flag-checkered text-cyan"></i> Session Concludes (Total: ${hours}h with all prayers on time)</span>
       </div>
     `;
 

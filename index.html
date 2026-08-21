@@ -515,7 +515,7 @@
           </div>
           <div style="background: rgba(7,11,20,0.6); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 14px;">
             <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 6px;">
-              <span class="text-emerald font-bold">🔥 18-Day Streak</span>
+              <span class="text-emerald font-bold"><i class="fa-solid fa-fire text-amber"></i> 18-Day Streak</span>
               <span style="color: var(--text-sub);">94% On-time</span>
             </div>
             <div class="heatmap-preview-grid">
@@ -539,16 +539,48 @@
             <p class="bento-desc">Switch between languages with bidirectional Right-to-Left (RTL) layout support:</p>
 
             <div class="lang-pills-wrap">
-              <button class="lang-pill active" data-lang="ar">🇸🇦 العربية (RTL)</button>
-              <button class="lang-pill" data-lang="en">🇺🇸 English</button>
-              <button class="lang-pill" data-lang="de">🇩🇪 Deutsch</button>
-              <button class="lang-pill" data-lang="es">🇪🇸 Español</button>
-              <button class="lang-pill" data-lang="fr">🇫🇷 Français</button>
-              <button class="lang-pill" data-lang="id">🇮🇩 Indonesia</button>
-              <button class="lang-pill" data-lang="ms">🇲🇾 Melayu</button>
-              <button class="lang-pill" data-lang="ru">🇷🇺 Русский</button>
-              <button class="lang-pill" data-lang="tr">🇹🇷 Türkçe</button>
-              <button class="lang-pill" data-lang="ur">🇵🇰 اردو (RTL)</button>
+              <button class="lang-pill active" data-lang="ar">
+                <span class="lang-flag-badge">SA</span>
+                <span>العربية</span>
+                <span class="badge-rtl-pill">RTL</span>
+              </button>
+              <button class="lang-pill" data-lang="ru">
+                <span class="lang-flag-badge">RU</span>
+                <span>Русский</span>
+              </button>
+              <button class="lang-pill" data-lang="en">
+                <span class="lang-flag-badge">US</span>
+                <span>English</span>
+              </button>
+              <button class="lang-pill" data-lang="tr">
+                <span class="lang-flag-badge">TR</span>
+                <span>Türkçe</span>
+              </button>
+              <button class="lang-pill" data-lang="de">
+                <span class="lang-flag-badge">DE</span>
+                <span>Deutsch</span>
+              </button>
+              <button class="lang-pill" data-lang="es">
+                <span class="lang-flag-badge">ES</span>
+                <span>Español</span>
+              </button>
+              <button class="lang-pill" data-lang="fr">
+                <span class="lang-flag-badge">FR</span>
+                <span>Français</span>
+              </button>
+              <button class="lang-pill" data-lang="id">
+                <span class="lang-flag-badge">ID</span>
+                <span>Indonesia</span>
+              </button>
+              <button class="lang-pill" data-lang="ms">
+                <span class="lang-flag-badge">MY</span>
+                <span>Melayu</span>
+              </button>
+              <button class="lang-pill" data-lang="ur">
+                <span class="lang-flag-badge">PK</span>
+                <span>اردو</span>
+                <span class="badge-rtl-pill">RTL</span>
+              </button>
             </div>
 
             <div class="lang-preview-box" id="langPreviewBox" dir="rtl">
@@ -728,7 +760,7 @@
             <i class="fa-solid fa-chevron-down faq-icon"></i>
           </summary>
           <div class="faq-answer">
-            It adds your game's estimated match duration to your chosen safety buffer (e.g. 10m for Wudu and Sunnah) and compares it against the exact minutes remaining until the next Adhan. If your game would extend into the buffer or miss the prayer, it alerts you immediately with color-coded verdicts (🟢 Safe, 🟡 Caution, 🔴 Risky).
+            It adds your game's estimated match duration to your chosen safety buffer (e.g. 10m for Wudu and Sunnah) and compares it against the exact minutes remaining until the next Adhan. If your game would extend into the buffer or miss the prayer, it alerts you immediately with color-coded verdicts (<span class="text-emerald font-bold">Safe</span>, <span class="text-amber font-bold">Caution</span>, or <span class="text-rose font-bold">Risky</span>).
           </div>
         </details>
 
