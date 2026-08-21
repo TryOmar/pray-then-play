@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="100%" height="100%">
+  <path fill="#01411c" d="M0 0h640v480H0z"/>
+  <path fill="#fff" d="M0 0h160v480H0z"/>
+  <!-- Crescent -->
+  <circle cx="420" cy="240" r="110" fill="#fff"/>
+  <circle cx="450" cy="215" r="95" fill="#01411c"/>
+  <!-- Star -->
+  <polygon points="440,150 448,172 470,172 452,185 459,207 440,194 421,207 428,185 410,172 432,172" fill="#fff"/>
+</svg>

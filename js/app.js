@@ -281,12 +281,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const buffer = parseInt(bufferInput.value, 10);
     const totalRequired = matchMin + buffer;
     const spareTime = timeRemaining - totalRequired;
-
     if (timeRemainingVal) timeRemainingVal.textContent = `${timeRemaining} min`;
     if (bufferVal) bufferVal.textContent = `${buffer} min`;
-    if (calcMatchDuration) calcMatchDuration.textContent = `${matchMin}m`;
-    if (calcBufferDisplay) calcBufferDisplay.textContent = `${buffer}m`;
-    if (calcRequiredTotal) calcRequiredTotal.textContent = `${totalRequired}m`;
+    if (calcMatchDuration) calcMatchDuration.textContent = `${matchMin} min`;
+    if (calcBufferDisplay) calcBufferDisplay.textContent = `${buffer} min`;
+    if (calcRequiredTotal) calcRequiredTotal.textContent = `${totalRequired} min`;
 
     if (calcStatusBadge && calcStatusIcon && calcStatusTitle && calcVerdictHeadline && calcVerdictDesc) {
       calcStatusBadge.className = 'result-badge';
@@ -301,32 +300,45 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (timeRemaining >= matchMin) {
         calcStatusBadge.classList.add('status-caution');
         calcStatusIcon.classList.add('fa-triangle-exclamation');
-        calcStatusTitle.textContent = 'CAUTION (BUFFER RISK)';
-        calcVerdictHeadline.textContent = 'Close to prayer buffer';
-        calcVerdictDesc.textContent = `Match finishes inside your ${buffer}m Wudu buffer. Switch to a shorter mode (e.g. Swiftplay/ARAM) or prepare for prayer.`;
+        calcStatusTitle.textContent = 'HIGH RISK';
+        calcVerdictHeadline.textContent = `Risky — Overtime may cut into prayer`;
+        calcVerdictDesc.textContent = `Match (${matchMin}m) fits, but leaves only ${timeRemaining - matchMin}m safety buffer. An overtime round will risk missing on-time Salah.`;
       } else {
         calcStatusBadge.classList.add('status-danger');
         calcStatusIcon.classList.add('fa-circle-xmark');
-        calcStatusTitle.textContent = 'IMMINENT ADHAN / DO NOT QUEUE';
-        calcVerdictHeadline.textContent = 'Salah is due soon';
-        calcVerdictDesc.textContent = `A ${matchMin}m match will overlap into prayer time by ${Math.abs(timeRemaining - matchMin)} minutes. Pause gaming and pray first!`;
+        calcStatusTitle.textContent = 'DO NOT QUEUE';
+        calcVerdictHeadline.textContent = `Do not queue — Match exceeds remaining window`;
+        calcVerdictDesc.textContent = `Next prayer is in ${timeRemaining}m, but ${game.name} needs ${matchMin}m. Pray first, then queue with zero guilt!`;
       }
     }
 
     if (barMatch && barBuffer && barSpare) {
-      const totalBarWidth = Math.max(timeRemaining, totalRequired);
-      const matchPct = Math.min(100, Math.round((matchMin / totalBarWidth) * 100));
-      const bufferPct = Math.min(100 - matchPct, Math.round((buffer / totalBarWidth) * 100));
+      const matchPct = Math.min(100, Math.round((matchMin / timeRemaining) * 100));
+      const bufferPct = Math.min(100 - matchPct, Math.round((buffer / timeRemaining) * 100));
       const sparePct = Math.max(0, 100 - matchPct - bufferPct);
 
       barMatch.style.width = `${matchPct}%`;
-      barMatch.textContent = `Match (${matchMin}m)`;
+      barMatch.textContent = `Match (${matchMin} min)`;
       barBuffer.style.width = `${bufferPct}%`;
-      barBuffer.textContent = `Buffer (${buffer}m)`;
+      barBuffer.textContent = `Buffer (${buffer} min)`;
       barSpare.style.width = `${sparePct}%`;
-      barSpare.textContent = sparePct > 8 ? `Spare (${Math.max(0, spareTime)}m)` : '';
+      barSpare.textContent = sparePct > 8 ? `Spare (${Math.max(0, spareTime)} min)` : '';
     }
   }
+
+  // Time Remaining Quick Presets
+  const timePresetBtns = document.querySelectorAll('.time-preset-btn');
+  timePresetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      timePresetBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const min = parseInt(btn.dataset.min, 10);
+      if (timeRemainingInput) {
+        timeRemainingInput.value = min;
+        calculateRisk();
+      }
+    });
+  });
 
   const gameButtons = document.querySelectorAll('.game-btn');
   gameButtons.forEach(btn => {
@@ -377,9 +389,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  if (timeRemainingInput) timeRemainingInput.addEventListener('input', calculateRisk);
-  if (bufferInput) bufferInput.addEventListener('input', calculateRisk);
+  if (timeRemainingInput) {
+    timeRemainingInput.addEventListener('input', () => {
+      // Unset active preset button if slider dragged manually
+      const currentVal = parseInt(timeRemainingInput.value, 10);
+      timePresetBtns.forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.min, 10) === currentVal);
+      });
+      calculateRisk();
+    });
+  }
 
+  if (bufferInput) {
+    bufferInput.addEventListener('input', () => {
+      const currentBuf = parseInt(bufferInput.value, 10);
+      bufferPills.forEach(p => {
+        p.classList.toggle('active', parseInt(p.dataset.val, 10) === currentBuf);
+      });
+      calculateRisk();
+    });
+  }
+
+  // Initial Calculation
   populateModesForSelectedGame();
   calculateRisk();
 
@@ -423,17 +454,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. Interactive 11-Theme Matrix Previewer
   // ------------------------------------------------------------------------
   const themeDatabase = {
-    midnight: { name: 'Midnight', type: 'Dark', primary: '#38BDF8', bg: '#0B1020', card: '#111827', text: '#F8FAFC', desc: 'Deep navy obsidian with soothing blue accents' },
-    oled: { name: 'OLED Minimal', type: 'Dark', primary: '#FFFFFF', bg: '#000000', card: '#0A0A0A', text: '#FFFFFF', desc: 'True black battery saver with razor contrast lines' },
-    crimson: { name: 'Crimson', type: 'Dark', primary: '#FF2E51', bg: '#0D0B0E', card: '#171219', text: '#FFF1F2', desc: 'Deep ruby obsidian with vibrant gaming crimson passion' },
-    forest: { name: 'Forest', type: 'Dark', primary: '#10B981', bg: '#08140E', card: '#0F2117', text: '#ECFDF5', desc: 'Deep moss spruce with luminous emerald accents' },
-    ember: { name: 'Ember', type: 'Dark', primary: '#F59E0B', bg: '#14100E', card: '#1E1815', text: '#FFFBEB', desc: 'Dark roasted charcoal with solar amber & gold glow' },
-    dawn: { name: 'Dawn', type: 'Light', primary: '#F97316', bg: '#FDF6F0', card: '#FFFFFF', text: '#2A1B18', desc: 'Warm morning cream with sunrise coral and rose glow' },
-    arctic: { name: 'Arctic', type: 'Light', primary: '#2563EB', bg: '#F4F8FC', card: '#FFFFFF', text: '#0F172A', desc: 'Crisp glacial white with focused royal blue accents' },
-    sand: { name: 'Sand', type: 'Light', primary: '#B45309', bg: '#F7F1E5', card: '#FFFDF8', text: '#292318', desc: 'Warm dune ivory with refined desert gold' },
-    sky: { name: 'Sky', type: 'Light', primary: '#0284C7', bg: '#EBF3FA', card: '#FFFFFF', text: '#0F172A', desc: 'Bright daylight sky with vibrant cyan & deep navy' },
-    lavender: { name: 'Lavender', type: 'Light', primary: '#7C3AED', bg: '#F5F3FF', card: '#FFFFFF', text: '#1E1B4B', desc: 'Soft lavender mist with elegant deep purple accents' },
-    tactical: { name: 'Tactical', type: 'Utility', primary: '#84CC16', bg: '#121517', card: '#1A1E22', text: '#F4F7F5', desc: 'Matte slate charcoal with high-vis hazard lime accents' }
+    midnight: { name: 'Midnight', type: 'Dark', primary: '#38BDF8', card: '#111827', text: '#F8FAFC', desc: 'Deep navy obsidian with electric sky blue neon accents' },
+    oled: { name: 'OLED Minimal', type: 'Dark', primary: '#FFFFFF', card: '#050505', text: '#FFFFFF', desc: 'Pure zero-power true black with high-contrast monochrome accents' },
+    crimson: { name: 'Crimson Fury', type: 'Dark', primary: '#FF2E51', card: '#171219', text: '#FFF1F2', desc: 'Aggressive obsidian noir with competitive crimson gaming glow' },
+    forest: { name: 'Forest Calm', type: 'Dark', primary: '#10B981', card: '#0F2117', text: '#ECFDF5', desc: 'Deep moss spruce with soothing emerald spiritual calm' },
+    ember: { name: 'Ember Glow', type: 'Dark', primary: '#F59E0B', card: '#1E1815', text: '#FFFBEB', desc: 'Dark roasted charcoal with warm solar sunset amber' },
+    dawn: { name: 'Dawn Light', type: 'Light', primary: '#EA580C', card: '#FFF7ED', text: '#7C2D12', desc: 'Luminous sunrise peach with bright daytime clarity' },
+    arctic: { name: 'Arctic Ice', type: 'Light', primary: '#2563EB', card: '#EFF6FF', text: '#1E3A8A', desc: 'Crisp glacier white with vibrant cyan-blue highlights' },
+    sand: { name: 'Desert Sand', type: 'Light', primary: '#D97706', card: '#FEF3C7', text: '#78350F', desc: 'Warm golden dune parchment with desert oasis accents' },
+    sky: { name: 'Sky High', type: 'Light', primary: '#0284C7', card: '#F0F9FF', text: '#0C4A6E', desc: 'Airy cloud cyan with crisp daylight readability' },
+    lavender: { name: 'Lavender Mist', type: 'Light', primary: '#7C3AED', card: '#F5F3FF', text: '#4C1D95', desc: 'Subtle twilight violet with relaxing ambient hues' },
+    tactical: { name: 'Tactical Lime', type: 'Dark', primary: '#84CC16', card: '#141E0F', text: '#F7FEE7', desc: 'Military night-vision slate with high-visibility tactical lime' }
   };
 
   const themePills = document.querySelectorAll('.theme-pill');
@@ -451,6 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (t && themeCardPreview) {
         themeCardPreview.style.background = t.card;
         themeCardPreview.style.borderColor = t.primary;
+        themeCardPreview.style.boxShadow = `0 0 25px ${t.primary}33`;
         if (themeTitleText) {
           themeTitleText.textContent = `${t.name} (${t.type})`;
           themeTitleText.style.color = t.text;
@@ -460,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (themeAccentBadge) {
           themeAccentBadge.style.background = t.primary;
-          themeAccentBadge.style.color = t.type === 'Light' ? '#FFF' : '#000';
+          themeAccentBadge.style.color = t.type === 'Light' ? '#000' : '#000';
           themeAccentBadge.textContent = t.name;
         }
       }
@@ -468,40 +500,50 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 7. Interactive 10-Language i18n Showcase
+  // 7. Interactive 10-Language i18n Showcase with SVG Flags
   // ------------------------------------------------------------------------
   const langTranslations = {
-    ar: { name: 'العربية', dir: 'rtl', tag: 'صاحب الصلاة والألعاب', status: 'آمن للعب - يمكنك بدء الجولة', pray: 'العصر خلال 45 دقيقة', sub: 'صلاتك أولاً، ثم العب براحة بال' },
-    en: { name: 'English', dir: 'ltr', tag: 'Gaming Salah Companion', status: 'SAFE TO PLAY - Queue with peace of mind', pray: 'Asr in 45 minutes', sub: 'Salah first. Gaming second. Stay on time.' },
-    de: { name: 'Deutsch', dir: 'ltr', tag: 'Gaming Gebetsbegleiter', status: 'SICHER ZU SPIELEN - Ausreichend Zeit', pray: 'Asr in 45 Minuten', sub: 'Gebet zuerst, Gaming danach. Beruhigt spielen.' },
-    es: { name: 'Español', dir: 'ltr', tag: 'Compañero de Salah para Gamers', status: 'SEGURO PARA JUGAR - Tiempo suficiente', pray: 'Asr en 45 minutos', sub: 'Primero la oración, luego juega tranquilo.' },
-    fr: { name: 'Français', dir: 'ltr', tag: 'Compagnon de Prière pour Gamers', status: 'PRÊT À JOUER - Temps suffisant pour une partie', pray: 'Asr dans 45 minutes', sub: 'La prière d\'abord, le jeu ensuite.' },
-    id: { name: 'Bahasa Indonesia', dir: 'ltr', tag: 'Pendamping Shalat Gamers', status: 'AMAN UNTUK MAIN - Waktu cukup', pray: 'Ashar dalam 45 menit', sub: 'Shalat nomor satu. Main game tenang.' },
-    ms: { name: 'Bahasa Melayu', dir: 'ltr', tag: 'Teman Solat Para Pemain Game', status: 'SELAMAT UNTUK MAIN - Ada masa cukup', pray: 'Asar dalam 45 minit', sub: 'Solat dulu, game kemudian.' },
-    ru: { name: 'Русский', dir: 'ltr', tag: 'Игровой Намаз Компаньон', status: 'БЕЗОПАСНО ДЛЯ ИГРЫ - Времени достаточно', pray: 'Аср через 45 минут', sub: 'Сначала намаз, потом игра.' },
-    tr: { name: 'Türkçe', dir: 'ltr', tag: 'Oyuncu Namaz Arkadaşı', status: 'OYNAYABİLİRSİNİZ - Vakit yeterli', pray: 'İkindi 45 dakika sonra', sub: 'Önce namaz, sonra oyun. Huzurla oyna.' },
-    ur: { name: 'اردو', dir: 'rtl', tag: 'نماز اور گیمنگ کا ساتھی', status: 'کھیلنا محفوظ ہے - وقت کافی ہے', pray: 'عصر 45 منٹ میں', sub: 'پہلے نماز، پھر گیمنگ۔ اطمینان سے کھیلیں۔' }
+    ar: { name: 'العربية', code: 'AR • RTL Active', dir: 'rtl', tag: 'صاحب الصلاة والألعاب', status: 'آمن للعب - يمكنك بدء الجولة', pray: 'العصر خلال 45 دقيقة • إقامة الصلاة في المسجد', sub: '« صلاتك أولاً، ثم العب براحة بال »' },
+    ur: { name: 'اردو', code: 'UR • RTL Active', dir: 'rtl', tag: 'نماز اور گیمنگ کا ساتھی', status: 'کھیلنا محفوظ ہے - وقت کافی ہے', pray: 'عصر 45 منٹ میں • باجماعت نماز کی تیاری', sub: '« پہلے نماز، پھر گیمنگ۔ اطمینان سے کھیلیں۔ »' },
+    tr: { name: 'Türkçe', code: 'TR • LTR Active', dir: 'ltr', tag: 'Oyuncu Namaz Arkadaşı', status: 'OYNAYABİLİRSİNİZ - Vakit yeterli', pray: 'İkindi 45 dakika sonra • Cemaatle namaz vakti', sub: '« Önce namaz, sonra oyun. Huzurla oyna. »' },
+    en: { name: 'English', code: 'EN • Global LTR', dir: 'ltr', tag: 'Gaming Salah Companion', status: 'SAFE TO PLAY - Queue with peace of mind', pray: 'Asr in 45 minutes • Congregation prayer at mosque', sub: '« Salah first. Gaming second. Stay on time. »' },
+    fr: { name: 'Français', code: 'FR • LTR Active', dir: 'ltr', tag: 'Compagnon de Prière pour Gamers', status: 'PRÊT À JOUER - Temps suffisant pour une partie', pray: 'Asr dans 45 minutes • Prière en congrégation', sub: '« La prière d\'abord, le jeu ensuite. »' },
+    de: { name: 'Deutsch', code: 'DE • LTR Active', dir: 'ltr', tag: 'Gaming Gebetsbegleiter', status: 'SICHER ZU SPIELEN - Ausreichend Zeit', pray: 'Asr in 45 Minuten • Gemeinschaftsgebet', sub: '« Gebet zuerst, Gaming danach. Beruhigt spielen. »' },
+    es: { name: 'Español', code: 'ES • LTR Active', dir: 'ltr', tag: 'Compañero de Salah para Gamers', status: 'SEGURO PARA JUGAR - Tiempo suficiente', pray: 'Asr en 45 minutos • Oración en congregación', sub: '« Primero la oración, luego juega tranquilo. »' },
+    id: { name: 'Bahasa Indonesia', code: 'ID • LTR Active', dir: 'ltr', tag: 'Pendamping Shalat Gamers', status: 'AMAN UNTUK MAIN - Waktu cukup', pray: 'Ashar dalam 45 menit • Shalat berjamaah di masjid', sub: '« Shalat nomor satu. Main game tenang. »' },
+    ms: { name: 'Bahasa Melayu', code: 'MY • LTR Active', dir: 'ltr', tag: 'Teman Solat Para Pemain Game', status: 'SELAMAT UNTUK MAIN - Ada masa cukup', pray: 'Asar dalam 45 minit • Solat jemaah di masjid', sub: '« Solat dulu, game kemudian. »' },
+    ru: { name: 'Русский', code: 'RU • LTR Active', dir: 'ltr', tag: 'Игровой Намаз Компаньон', status: 'БЕЗОПАСНО ДЛЯ ИГРЫ - Времени достаточно', pray: 'Аср через 45 минут • Коллективная молитва', sub: '« Сначала намаз, потом игра. Играй со спокойной душой. »' }
   };
 
-  const langPills = document.querySelectorAll('.lang-pill');
+  const langButtons = document.querySelectorAll('.lang-card-btn');
   const langPreviewBox = document.getElementById('langPreviewBox');
   const langTag = document.getElementById('langTag');
   const langStatus = document.getElementById('langStatus');
   const langPray = document.getElementById('langPray');
   const langSub = document.getElementById('langSub');
+  const langCodeDisplay = document.getElementById('langCodeDisplay');
 
-  langPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      langPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const code = pill.dataset.lang;
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      langButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const code = btn.dataset.lang;
       const item = langTranslations[code];
       if (item && langPreviewBox) {
-        langPreviewBox.dir = item.dir;
-        if (langTag) langTag.textContent = item.tag;
-        if (langStatus) langStatus.textContent = item.status;
-        if (langPray) langPray.textContent = item.pray;
-        if (langSub) langSub.textContent = item.sub;
+        langPreviewBox.style.opacity = '0.5';
+        langPreviewBox.style.transform = 'translateY(4px)';
+
+        setTimeout(() => {
+          langPreviewBox.dir = item.dir;
+          if (langTag) langTag.innerHTML = `<i class="fa-solid fa-language"></i> <span>${item.tag}</span>`;
+          if (langStatus) langStatus.innerHTML = `<i class="fa-solid fa-circle-check text-emerald"></i> <span class="lang-status-text">${item.status}</span>`;
+          if (langPray) langPray.innerHTML = `<i class="fa-solid fa-clock text-amber"></i> <span>${item.pray}</span>`;
+          if (langSub) langSub.textContent = item.sub;
+          if (langCodeDisplay) langCodeDisplay.textContent = item.code;
+
+          langPreviewBox.style.opacity = '1';
+          langPreviewBox.style.transform = 'translateY(0)';
+        }, 150);
       }
     });
   });
@@ -538,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="flow-step prayer">
           <span class="flow-time text-amber font-bold">${formatTime(prayerTime)}</span>
-          <span class="flow-desc text-amber"><i class="fa-solid fa-mosque text-amber"></i> Asr Prayer Break (Wudu & Salah - 15m)</span>
+          <span class="flow-desc text-amber"><i class="fa-solid fa-mosque text-amber"></i> Asr Prayer Break (Wudu & Salah • 15 min)</span>
         </div>
         <div class="flow-step">
           <span class="flow-time">${formatTime(resumeTime)}</span>
@@ -553,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="flow-step prayer">
           <span class="flow-time text-amber font-bold">${formatTime(maghribTime)}</span>
-          <span class="flow-desc text-amber"><i class="fa-solid fa-mosque text-amber"></i> Maghrib Prayer Break (15m)</span>
+          <span class="flow-desc text-amber"><i class="fa-solid fa-mosque text-amber"></i> Maghrib Prayer Break (Wudu & Salah • 15 min)</span>
         </div>
         <div class="flow-step">
           <span class="flow-time">${formatTime(resumeMaghrib)}</span>
@@ -565,7 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `
       <div class="flow-step" style="border-left-color: var(--cyan-400);">
         <span class="flow-time text-cyan font-bold">${formatTime(end)}</span>
-        <span class="flow-desc text-cyan"><i class="fa-solid fa-flag-checkered text-cyan"></i> Session Concludes (Total: ${hours}h with all prayers on time)</span>
+        <span class="flow-desc text-cyan"><i class="fa-solid fa-flag-checkered text-cyan"></i> Session Concludes (${hours} Hours planned with all prayers on time)</span>
       </div>
     `;
 

@@ -330,13 +330,21 @@
               <select id="gameModeSelect" class="mode-select"></select>
             </div>
 
-            <!-- Time Slider -->
+            <!-- Time Slider & Quick Presets -->
             <div class="form-group">
               <div class="slider-header">
                 <label><i class="fa-solid fa-hourglass-half text-amber"></i> Time until next prayer</label>
                 <span class="slider-val text-emerald" id="timeRemainingVal">55 min</span>
               </div>
               <input type="range" id="timeRemainingInput" min="5" max="180" value="55" class="range-slider" />
+              <div class="quick-presets-row" id="timePresets">
+                <span class="presets-label">Quick Set:</span>
+                <button class="time-preset-btn" data-min="20">20 min</button>
+                <button class="time-preset-btn" data-min="35">35 min</button>
+                <button class="time-preset-btn active" data-min="55">55 min</button>
+                <button class="time-preset-btn" data-min="80">80 min</button>
+                <button class="time-preset-btn" data-min="120">120 min</button>
+              </div>
             </div>
 
             <!-- Buffer Slider & Presets -->
@@ -579,62 +587,137 @@
         </div>
 
         <!-- Bento Cell 5: 10 World Languages (Span 2) -->
-        <div class="bento-card bento-span-2 glass-panel">
+        <div class="bento-card bento-span-2 glass-panel" id="languagesSection">
           <div>
-            <span class="bento-tag">INTERNATIONALIZATION (i18n)</span>
-            <h3 class="bento-title">Global Multilingual & RTL Support (10 Languages)</h3>
-            <p class="bento-desc">Switch between languages with bidirectional Right-to-Left (RTL) layout support:</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+              <span class="bento-tag">INTERNATIONALIZATION (i18n)</span>
+              <span class="badge-rtl-indicator"><i class="fa-solid fa-arrow-right-arrow-left"></i> Bi-directional RTL Engine</span>
+            </div>
+            <h3 class="bento-title">Global Multilingual & Native RTL Engine (10 Languages)</h3>
+            <p class="bento-desc">Click any language flag below to preview the live application interface and translations:</p>
 
-            <div class="lang-pills-wrap">
-              <button class="lang-pill active" data-lang="ar">
-                <span class="lang-flag-badge">SA</span>
-                <span>العربية</span>
+            <div class="lang-cards-grid">
+              <button class="lang-card-btn active" data-lang="ar" aria-label="Arabic">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/sa.svg" alt="Arabic Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">العربية</span>
+                  <span class="lang-english-name">Arabic</span>
+                </div>
                 <span class="badge-rtl-pill">RTL</span>
               </button>
-              <button class="lang-pill" data-lang="ru">
-                <span class="lang-flag-badge">RU</span>
-                <span>Русский</span>
-              </button>
-              <button class="lang-pill" data-lang="en">
-                <span class="lang-flag-badge">US</span>
-                <span>English</span>
-              </button>
-              <button class="lang-pill" data-lang="tr">
-                <span class="lang-flag-badge">TR</span>
-                <span>Türkçe</span>
-              </button>
-              <button class="lang-pill" data-lang="de">
-                <span class="lang-flag-badge">DE</span>
-                <span>Deutsch</span>
-              </button>
-              <button class="lang-pill" data-lang="es">
-                <span class="lang-flag-badge">ES</span>
-                <span>Español</span>
-              </button>
-              <button class="lang-pill" data-lang="fr">
-                <span class="lang-flag-badge">FR</span>
-                <span>Français</span>
-              </button>
-              <button class="lang-pill" data-lang="id">
-                <span class="lang-flag-badge">ID</span>
-                <span>Indonesia</span>
-              </button>
-              <button class="lang-pill" data-lang="ms">
-                <span class="lang-flag-badge">MY</span>
-                <span>Melayu</span>
-              </button>
-              <button class="lang-pill" data-lang="ur">
-                <span class="lang-flag-badge">PK</span>
-                <span>اردو</span>
+
+              <button class="lang-card-btn" data-lang="ur" aria-label="Urdu">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/pk.svg" alt="Urdu Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">اردو</span>
+                  <span class="lang-english-name">Urdu</span>
+                </div>
                 <span class="badge-rtl-pill">RTL</span>
+              </button>
+
+              <button class="lang-card-btn" data-lang="tr" aria-label="Turkish">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/tr.svg" alt="Turkish Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Türkçe</span>
+                  <span class="lang-english-name">Turkish</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="en" aria-label="English">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/gb.svg" alt="English Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">English</span>
+                  <span class="lang-english-name">Global</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="fr" aria-label="French">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/fr.svg" alt="French Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Français</span>
+                  <span class="lang-english-name">French</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="de" aria-label="German">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/de.svg" alt="German Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Deutsch</span>
+                  <span class="lang-english-name">German</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="es" aria-label="Spanish">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/es.svg" alt="Spanish Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Español</span>
+                  <span class="lang-english-name">Spanish</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="id" aria-label="Indonesian">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/id.svg" alt="Indonesian Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Indonesia</span>
+                  <span class="lang-english-name">Bahasa</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="ms" aria-label="Malay">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/my.svg" alt="Malay Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Melayu</span>
+                  <span class="lang-english-name">Bahasa</span>
+                </div>
+              </button>
+
+              <button class="lang-card-btn" data-lang="ru" aria-label="Russian">
+                <div class="lang-flag-box">
+                  <img src="assets/flags/ru.svg" alt="Russian Flag" class="lang-flag-img" />
+                </div>
+                <div class="lang-text-group">
+                  <span class="lang-native-name">Русский</span>
+                  <span class="lang-english-name">Russian</span>
+                </div>
               </button>
             </div>
 
-            <div class="lang-preview-box" id="langPreviewBox" dir="rtl">
-              <div style="font-size: 11px; font-weight: 800; color: var(--emerald-400); margin-bottom: 4px;" id="langTag">صاحب الصلاة والألعاب</div>
-              <div style="font-size: 15px; font-weight: 800; color: #FFF;" id="langStatus">آمن للعب - يمكنك بدء الجولة</div>
-              <div style="font-size: 12.5px; color: var(--text-muted);" id="langPray">العصر خلال 45 دقيقة</div>
-              <div style="font-size: 11px; color: var(--text-sub); margin-top: 4px;" id="langSub">صلاتك أولاً، ثم العب براحة بال</div>
+            <!-- Live HUD Translation Simulation Card -->
+            <div class="lang-preview-card" id="langPreviewBox" dir="rtl">
+              <div class="lang-preview-header">
+                <div class="lang-badge-pill" id="langTag">
+                  <i class="fa-solid fa-language"></i> <span>صاحب الصلاة والألعاب</span>
+                </div>
+                <div class="lang-code-indicator" id="langCodeDisplay">AR • RTL Active</div>
+              </div>
+              <div class="lang-status-line" id="langStatus">
+                <i class="fa-solid fa-circle-check text-emerald"></i>
+                <span class="lang-status-text">آمن للعب - يمكنك بدء الجولة</span>
+              </div>
+              <div class="lang-pray-time" id="langPray">
+                <i class="fa-solid fa-clock text-amber"></i> <span>العصر خلال 45 دقيقة • إقامة الصلاة في المسجد</span>
+              </div>
+              <div class="lang-quote-footer" id="langSub">
+                « صلاتك أولاً، ثم العب براحة بال »
+              </div>
             </div>
           </div>
         </div>
