@@ -810,15 +810,34 @@ h1, h2, h3, h4, .brand-text {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-size: 13px;
   font-weight: 700;
+  gap: 12px;
+}
+
+.slider-header label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+}
+
+.slider-header label i {
+  font-size: 15px;
+  flex-shrink: 0;
 }
 
 .slider-val {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .range-slider {
@@ -1429,23 +1448,36 @@ h1, h2, h3, h4, .brand-text {
 .timeline-flow {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 14px;
+  margin-top: 24px;
 }
 
 .flow-step {
   display: flex;
   align-items: center;
-  gap: 16px;
-  background: rgba(7, 11, 20, 0.6);
-  padding: 12px 18px;
-  border-radius: var(--radius-sm);
+  gap: 18px;
+  background: rgba(7, 11, 20, 0.65);
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
   border-left: 4px solid var(--emerald-500);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.25s var(--ease);
+}
+
+.flow-step:hover {
+  background: rgba(18, 29, 54, 0.75);
+  transform: translateX(4px);
+  border-color: var(--border-hover);
 }
 
 .flow-step.prayer {
   border-left-color: var(--amber-400);
   background: rgba(245, 158, 11, 0.08);
+  border-top-color: rgba(245, 158, 11, 0.2);
+  border-right-color: rgba(245, 158, 11, 0.2);
+  border-bottom-color: rgba(245, 158, 11, 0.2);
 }
 
 .flow-time {
@@ -1453,12 +1485,29 @@ h1, h2, h3, h4, .brand-text {
   font-size: 13px;
   font-weight: 800;
   color: var(--text-main);
-  min-width: 75px;
+  min-width: 85px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
 }
 
 .flow-desc {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 13.5px;
   font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.flow-desc i {
+  font-size: 16px;
+  flex-shrink: 0;
 }
 
 /* Downloads Section */
