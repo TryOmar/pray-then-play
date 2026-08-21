@@ -27,46 +27,66 @@ jobs:
       - name: 📥 Checkout Website Repository
         uses: actions/checkout@v4
 
-      - name: 📱 Checkout Flutter App Repository
+      - name: 📦 Prepare Deployment Payload
+        run: |
+          mkdir -p _site
+          
+          # Copy static website files (HTML, CSS, JS, assets, downloads)
+          cp -r index.html styles js assets downloads _site/ 2>/dev/null || true
+          
+          # Copy configuration and SPA routing fallbacks
+          [ -f vercel.json ] && cp vercel.json _site/ || true
+          [ -f 404.html ] && cp 404.html _site/ || true
+          touch _site/.nojekyll
+
+      - name: ⚡ Fetch Pre-built Flutter Web Client from App Release
+        id: fetch-web-bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p web-bundle-download _site/app
+          
+          echo "Checking for pre-compiled pray-then-play-web-bundle.zip from TryOmar/pray-then-play..."
+          if gh release download --repo TryOmar/pray-then-play --pattern "pray-then-play-web-bundle.zip" --dir web-bundle-download; then
+            echo "✅ Pre-built Web Client found! Extracting into /app/..."
+            unzip -q web-bundle-download/pray-then-play-web-bundle.zip -d _site/app
+            echo "FOUND=true" >> $GITHUB_OUTPUT
+          else
+            echo "⚠️ No pre-compiled web bundle found in release assets. Falling back to on-demand build."
+            echo "FOUND=false" >> $GITHUB_OUTPUT
+          fi
+
+      # ---------------------------------------------------------------------
+      # Fallback Build Pipeline (Only executes if no pre-built bundle exists)
+      # ---------------------------------------------------------------------
+      - name: 📱 Checkout Flutter App Repository (Fallback)
+        if: steps.fetch-web-bundle.outputs.FOUND != 'true'
         uses: actions/checkout@v4
         with:
           repository: 'TryOmar/pray-then-play'
           path: 'flutter-app'
 
-      - name: 🎯 Set up Flutter
+      - name: 🎯 Set up Flutter (Fallback)
+        if: steps.fetch-web-bundle.outputs.FOUND != 'true'
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
-      - name: 📱 Build Flutter Web Client
+      - name: 📱 Build Flutter Web Client (Fallback)
+        if: steps.fetch-web-bundle.outputs.FOUND != 'true'
         run: |
           cd flutter-app
           flutter pub get
           REPO_NAME="${{ github.event.repository.name }}"
           echo "Building Flutter Web with base-href /${REPO_NAME}/app/"
           flutter build web --release --base-href "/${REPO_NAME}/app/"
+          cp -r build/web/* ../_site/app/
 
-      - name: 🏗️ Assemble Web Deployment Payload
+      - name: 🔗 Finalize Deployment Structure
         run: |
-          mkdir -p _site
-          
-          # Copy website files (HTML, CSS, JS, assets) to root of _site
-          cp -r index.html styles js assets downloads _site/ 2>/dev/null || true
-          
-          # Copy static configuration & fallback files
-          [ -f vercel.json ] && cp vercel.json _site/ || true
-          [ -f 404.html ] && cp 404.html _site/ || true
-          
-          # Embed compiled Flutter Web App at _site/app/
-          mkdir -p _site/app
-          cp -r flutter-app/build/web/* _site/app/
-          
           # Copy app index as alias for direct access
-          cp _site/app/index.html _site/app.html 2>/dev/null || true
-          
-          # Bypass Jekyll processing for GitHub Pages
-          touch _site/.nojekyll
+          [ -f _site/app/index.html ] && cp _site/app/index.html _site/app.html 2>/dev/null || true
 
       - name: 📦 Configure GitHub Pages
         uses: actions/configure-pages@v5
