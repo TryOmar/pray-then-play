@@ -3,6 +3,8 @@ name: 🌐 Deploy Showcase & Web App to GitHub Pages
 on:
   push:
     branches: [ main ]
+  repository_dispatch:
+    types: [ app-updated, release-published ]
   workflow_dispatch:
 
 permissions:
