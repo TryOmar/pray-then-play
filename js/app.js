@@ -600,4 +600,24 @@ document.addEventListener('DOMContentLoaded', () => {
       navDownloadBtn.href = 'downloads/PrayThenPlay-v2.0.0.apk';
     }
   }
+
+  // ------------------------------------------------------------------------
+  // 10. Smart Web App Link Resolution
+  // ------------------------------------------------------------------------
+  const webAppLaunchBtns = document.querySelectorAll('.web-app-launch-btn');
+  const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const isFileProtocol = window.location.protocol === 'file:';
+
+  webAppLaunchBtns.forEach(btn => {
+    if (isFileProtocol) {
+      btn.href = 'http://localhost:8086';
+      btn.target = '_blank';
+    } else if (isLocalDev && window.location.port !== '8086') {
+      btn.href = 'http://localhost:8086';
+      btn.target = '_blank';
+    } else {
+      btn.href = 'app/';
+      btn.target = '_self';
+    }
+  });
 });

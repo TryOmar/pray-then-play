@@ -4,12 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pray Then Play — Gaming Salah Companion</title>
-  <meta name="description" content="Never miss Salah for a match again. A lightweight companion with live queue safety calculations, 24H Salah timelines, 11 themes, and native Windows/Android support." />
-  
+  <meta name="description" content="Never miss Salah for a match again. The ultimate gaming companion with live queue safety calculations, 24H Salah timelines, 11 themes, 10 languages, and native Windows/Android support." />
+  <meta name="keywords" content="gaming, salah, prayer times, muslim gamers, queue check, valorant prayer, league of legends prayer, counter strike, adhan alert, windows gaming companion, android salah widget" />
+  <meta name="author" content="Pray Then Play Team" />
+  <link rel="canonical" href="https://praythenplay.com/" />
+
+  <!-- OpenGraph / Facebook / Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://praythenplay.com/" />
+  <meta property="og:site_name" content="Pray Then Play" />
   <meta property="og:title" content="Pray Then Play — Gaming Salah Companion" />
-  <meta property="og:description" content="Stay on time. Play with peace of mind. Smart prayer companion for competitive gamers." />
-  <meta property="og:image" content="assets/images/app_icon.png" />
+  <meta property="og:description" content="Salah first. Gaming second. Stay on time, play with peace of mind. Smart queue risk calculator and companion app for competitive gamers." />
+  <meta property="og:image" content="assets/images/og-banner.png" />
+  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/TryOmar/pray-then-play/main/shared-brand-assets/banners/banner_github_hero.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="Pray Then Play — Gaming Salah Companion Banner" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://praythenplay.com/" />
+  <meta name="twitter:title" content="Pray Then Play — Gaming Salah Companion" />
+  <meta name="twitter:description" content="Salah first. Gaming second. Stay on time, play with peace of mind. Smart queue risk calculator and companion app for competitive gamers." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/TryOmar/pray-then-play/main/shared-brand-assets/banners/banner_github_hero.png" />
+  <meta name="twitter:image:alt" content="Pray Then Play — Gaming Salah Companion" />
+
+  <!-- Mobile Theme & Web App -->
   <meta name="theme-color" content="#070B14" />
+  <meta name="msapplication-TileColor" content="#070B14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pray Then Play" />
+
+  <!-- JSON-LD Structured Data Schema for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pray Then Play",
+    "operatingSystem": "Windows 10, Windows 11, Android 8.0+, Web",
+    "applicationCategory": "UtilitiesApplication, GameApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    },
+    "description": "Smart queue risk evaluator and Salah companion for competitive gamers. Calculate real-time match safety against prayer times with 11 themes and 10 world languages.",
+    "softwareVersion": "2.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "image": "https://raw.githubusercontent.com/TryOmar/pray-then-play/main/shared-brand-assets/banners/banner_github_hero.png"
+  }
+  </script>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +92,7 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="http://localhost:8086" target="_blank" class="btn btn-outline btn-sm">
+        <a href="app/" class="btn btn-outline btn-sm web-app-launch-btn">
           <i class="fa-solid fa-globe"></i> Web App
         </a>
         <a href="#downloads" class="btn btn-emerald btn-sm" id="navDownloadBtn">
@@ -77,7 +124,7 @@
       <a href="downloads/PrayThenPlay-v2.0.0.apk" class="btn btn-glass btn-block" download>
         <i class="fa-brands fa-android"></i> Android APK
       </a>
-      <a href="http://localhost:8086" target="_blank" class="btn btn-outline btn-block">
+      <a href="app/" class="btn btn-outline btn-block web-app-launch-btn">
         <i class="fa-solid fa-globe"></i> Launch Web Client
       </a>
     </div>
@@ -698,7 +745,7 @@
             <li><i class="fa-solid fa-check text-emerald"></i> Runs 100% offline via LocalStorage</li>
             <li><i class="fa-solid fa-check text-emerald"></i> PWA Installable</li>
           </ul>
-          <a href="http://localhost:8086" target="_blank" class="btn btn-outline btn-block">
+          <a href="app/" class="btn btn-outline btn-block web-app-launch-btn">
             <i class="fa-solid fa-up-right-from-square"></i> Launch Web App
           </a>
         </div>
