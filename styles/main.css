@@ -1112,6 +1112,10 @@ h1, h2, h3, h4, .brand-text {
   grid-column: span 2;
 }
 
+.bento-span-3 {
+  grid-column: span 3;
+}
+
 .bento-tag {
   display: inline-block;
   font-size: 11px;
@@ -1268,18 +1272,19 @@ h1, h2, h3, h4, .brand-text {
    ========================================================================== */
 .lang-cards-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin: 20px 0;
+  width: 100%;
 }
 
 .lang-card-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color);
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 0.25s var(--ease);
@@ -1287,6 +1292,9 @@ h1, h2, h3, h4, .brand-text {
   text-align: left;
   color: var(--text-main);
   user-select: none;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .lang-card-btn:hover {
@@ -1306,8 +1314,8 @@ h1, h2, h3, h4, .brand-text {
 }
 
 .lang-flag-box {
-  width: 32px;
-  height: 24px;
+  width: 30px;
+  height: 22px;
   border-radius: 5px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
@@ -1331,10 +1339,12 @@ h1, h2, h3, h4, .brand-text {
   flex-direction: column;
   line-height: 1.15;
   min-width: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .lang-native-name {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   color: var(--text-main);
   white-space: nowrap;
@@ -1347,9 +1357,12 @@ h1, h2, h3, h4, .brand-text {
 }
 
 .lang-english-name {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .badge-rtl-pill {
@@ -1362,6 +1375,7 @@ h1, h2, h3, h4, .brand-text {
   border: 1px solid rgba(167, 139, 250, 0.3);
   margin-left: auto;
   letter-spacing: 0.05em;
+  flex-shrink: 0;
 }
 
 .badge-rtl-indicator {
@@ -1734,6 +1748,10 @@ h1, h2, h3, h4, .brand-text {
     grid-column: span 2;
   }
 
+  .bento-span-3 {
+    grid-column: span 2;
+  }
+
   .lang-cards-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -1803,6 +1821,10 @@ h1, h2, h3, h4, .brand-text {
   }
 
   .bento-span-2 {
+    grid-column: span 1;
+  }
+
+  .bento-span-3 {
     grid-column: span 1;
   }
 
