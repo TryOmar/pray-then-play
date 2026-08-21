@@ -1663,7 +1663,10 @@ h1, h2, h3, h4, .brand-text {
   margin-top: 24px;
 }
 
-/* Responsive Media Queries */
+/* ==========================================================================
+   Responsive Media Queries (Desktop, Tablet, Mobile, Ultra-Narrow)
+   ========================================================================== */
+
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1701,6 +1704,18 @@ h1, h2, h3, h4, .brand-text {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
   .nav-links, .nav-actions {
     display: none;
   }
@@ -1709,16 +1724,41 @@ h1, h2, h3, h4, .brand-text {
     display: block;
   }
 
+  .hero-section {
+    padding: 36px 0 50px;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 8vw, 48px);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-item {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 10px;
   }
 
   .bento-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .bento-span-2 {
     grid-column: span 1;
+  }
+
+  .bento-card {
+    padding: 22px 18px;
   }
 
   .lang-cards-grid {
@@ -1727,25 +1767,232 @@ h1, h2, h3, h4, .brand-text {
   }
 
   .bento-prayer-strip {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
 
   .showcase-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .calculator-box {
+    padding: 20px 16px;
+  }
+
+  .session-planner-box {
+    padding: 20px 16px;
+  }
+
+  .discord-card {
+    padding: 24px 18px;
   }
 
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+    gap: 16px;
   }
 }
 
-@media (max-width: 440px) {
+/* Mobile & Narrow Screens (<= 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(24px, 7.5vw, 36px);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hud-card {
+    padding: 18px 14px;
+  }
+
+  .hud-header {
+    gap: 6px;
+  }
+
+  .hud-status-badge {
+    padding: 5px 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .hud-clock {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+
+  .prayer-name {
+    font-size: 26px;
+  }
+
+  .game-selector-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    max-height: 220px;
+  }
+
+  .game-btn {
+    padding: 6px 8px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .game-btn img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .quick-presets-row {
+    gap: 4px;
+  }
+
+  .time-preset-btn {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+
+  .result-equation {
+    padding: 10px 6px;
+    gap: 4px;
+  }
+
+  .eq-label {
+    font-size: 9.5px;
+  }
+
+  .eq-val {
+    font-size: 14px;
+  }
+
+  .eq-op {
+    font-size: 14px;
+  }
+
+  .result-badge {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .bar-track {
+    height: 20px;
+    font-size: 9px;
+    line-height: 20px;
+  }
+
+  .lang-cards-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .lang-card-btn {
+    padding: 8px 8px;
+    gap: 8px;
+  }
+
+  .lang-flag-box {
+    width: 26px;
+    height: 19px;
+  }
+
+  .lang-native-name {
+    font-size: 12px;
+  }
+
+  .lang-english-name {
+    font-size: 9.5px;
+  }
+
+  .lang-preview-card {
+    padding: 14px 12px;
+  }
+
+  .lang-status-line {
+    font-size: 13.5px;
+    gap: 8px;
+  }
+
+  .lang-pray-time {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .bento-prayer-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .bento-prayer-card {
+    padding: 10px 4px;
+  }
+
+  .bpc-label {
+    font-size: 9.5px;
+  }
+
+  .bpc-time {
+    font-size: 12px;
+  }
+
+  .flow-step {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .flow-time {
+    min-width: 60px;
+    font-size: 11.5px;
+  }
+
+  .flow-desc {
+    font-size: 12px;
+  }
+
+  .ayah-banner {
+    padding: 18px 12px;
+  }
+
+  .ayah-arabic {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .ayah-translation {
+    font-size: 11.5px;
+  }
+}
+
+/* Very Narrow Screens (<= 360px: e.g. iPhone SE, Galaxy Fold Cover) */
+@media (max-width: 360px) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
   .lang-cards-grid {
     grid-template-columns: 1fr;
   }
-  
-  .hero-stats {
+
+  .bento-prayer-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .game-selector-grid {
     grid-template-columns: 1fr;
+  }
+
+  .quick-presets-row .presets-label {
+    width: 100%;
+    margin-bottom: 2px;
   }
 }
