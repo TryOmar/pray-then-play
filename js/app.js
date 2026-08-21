@@ -1,10 +1,10 @@
 // ==========================================================================
-// PRAY THEN PLAY — INTERACTIVE SHOWCASE & CLIENT ENGINE
+// PRAY THEN PLAY — CLIENT ENGINE & INTERACTIVE CONTROLS
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
   // ------------------------------------------------------------------------
-  // 1. Live Clock & Navbar Scroll Effect
+  // 1. Live Clock & Sticky Navbar
   // ------------------------------------------------------------------------
   const liveClock = document.getElementById('liveClock');
   const navbar = document.getElementById('navbar');
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateClock();
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
+    if (window.scrollY > 30) {
       navbar?.classList.add('scrolled');
     } else {
       navbar?.classList.remove('scrolled');
@@ -30,7 +30,28 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // 2. Mobile Drawer Navigation
+  // 2. Terminal Install Command Copy to Clipboard
+  // ------------------------------------------------------------------------
+  const btnCopyCmd = document.getElementById('btnCopyCmd');
+  const copyIcon = document.getElementById('copyIcon');
+  const terminalCmdText = document.getElementById('terminalCmdText');
+
+  if (btnCopyCmd && terminalCmdText) {
+    btnCopyCmd.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(terminalCmdText.textContent.trim());
+        if (copyIcon) copyIcon.className = 'fa-solid fa-check text-emerald';
+        setTimeout(() => {
+          if (copyIcon) copyIcon.className = 'fa-regular fa-copy';
+        }, 2000);
+      } catch (err) {
+        console.log('Clipboard access fallback', err);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 3. Mobile Navigation Drawer
   // ------------------------------------------------------------------------
   const mobileToggle = document.getElementById('mobileToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -54,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 3. Interactive Queue Risk Calculator Engine
+  // 4. Interactive Queue Risk Calculator
   // ------------------------------------------------------------------------
   let selectedGameDuration = 35;
   let selectedGameName = 'Valorant';
@@ -87,14 +108,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalRequired = matchMin + buffer;
     const spareTime = timeRemaining - totalRequired;
 
-    // Update text indicators
     if (timeRemainingVal) timeRemainingVal.textContent = `${timeRemaining} min`;
     if (bufferVal) bufferVal.textContent = `${buffer} min`;
     if (calcMatchDuration) calcMatchDuration.textContent = `${matchMin}m`;
     if (calcBufferDisplay) calcBufferDisplay.textContent = `${buffer}m`;
     if (calcRequiredTotal) calcRequiredTotal.textContent = `${totalRequired}m`;
 
-    // Status evaluation
     if (calcStatusBadge && calcStatusIcon && calcStatusTitle && calcVerdictHeadline && calcVerdictDesc) {
       calcStatusBadge.className = 'result-badge';
       calcStatusIcon.className = 'fa-solid';
@@ -103,24 +122,23 @@ document.addEventListener('DOMContentLoaded', () => {
         calcStatusBadge.classList.add('status-safe');
         calcStatusIcon.classList.add('fa-circle-check');
         calcStatusTitle.textContent = 'SAFE TO PLAY';
-        calcVerdictHeadline.textContent = 'You have plenty of time!';
-        calcVerdictDesc.textContent = `You will finish your match approximately ${spareTime} minutes before the Adhan call. Safe to start another ${selectedGameName} queue.`;
+        calcVerdictHeadline.textContent = 'Safe for 1 match';
+        calcVerdictDesc.textContent = `You'll finish ~${spareTime} minutes before the Adhan call. Safe to start another ${selectedGameName} queue.`;
       } else if (timeRemaining >= matchMin) {
         calcStatusBadge.classList.add('status-caution');
         calcStatusIcon.classList.add('fa-triangle-exclamation');
         calcStatusTitle.textContent = 'CAUTION (BUFFER RISK)';
-        calcVerdictHeadline.textContent = 'Close to prayer window!';
-        calcVerdictDesc.textContent = `You will finish during your ${buffer}m safety buffer. If the match goes into overtime, you may delay your Salah.`;
+        calcVerdictHeadline.textContent = 'Close to prayer window';
+        calcVerdictDesc.textContent = `You will finish inside your ${buffer}m buffer. If the match goes to overtime, you may delay Salah.`;
       } else {
         calcStatusBadge.classList.add('status-danger');
         calcStatusIcon.classList.add('fa-circle-xmark');
         calcStatusTitle.textContent = 'TOO CLOSE TO PRAY';
-        calcVerdictHeadline.textContent = 'Do not queue!';
-        calcVerdictDesc.textContent = `A ${matchMin}m match will overlap into Salah by ${Math.abs(timeRemaining - matchMin)} minutes. Perform Wudu and pray first!`;
+        calcVerdictHeadline.textContent = 'Do not queue';
+        calcVerdictDesc.textContent = `A ${matchMin}m match will overlap into prayer by ${Math.abs(timeRemaining - matchMin)} minutes. Perform Wudu and pray first!`;
       }
     }
 
-    // Visual Meter Progress Bar
     if (barMatch && barBuffer && barSpare) {
       const totalBarWidth = Math.max(timeRemaining, totalRequired);
       const matchPct = Math.min(100, Math.round((matchMin / totalBarWidth) * 100));
@@ -136,7 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Game buttons selection
   const gameButtons = document.querySelectorAll('.game-btn');
   gameButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -148,7 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Genre / Category filtering
   const filterPills = document.querySelectorAll('.filter-pill');
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -171,63 +187,15 @@ document.addEventListener('DOMContentLoaded', () => {
   calculateRisk();
 
   // ------------------------------------------------------------------------
-  // 4. 24-Hour City Preset Switcher
+  // 5. 24-Hour City Preset Switcher for Bento Schedule
   // ------------------------------------------------------------------------
   const cityScheduleData = {
-    cairo: {
-      fajr: '4:42 AM',
-      dhuhr: '12:59 PM',
-      asr: '4:36 PM',
-      maghrib: '7:28 PM',
-      isha: '8:48 PM',
-      next: 'Asr in 52m',
-      nextTime: 'Adhan at 4:36 PM • Window ends 7:28 PM'
-    },
-    london: {
-      fajr: '4:08 AM',
-      dhuhr: '1:06 PM',
-      asr: '5:02 PM',
-      maghrib: '8:15 PM',
-      isha: '9:40 PM',
-      next: 'Asr in 1h 18m',
-      nextTime: 'Adhan at 5:02 PM • Window ends 8:15 PM'
-    },
-    riyadh: {
-      fajr: '4:15 AM',
-      dhuhr: '12:05 PM',
-      asr: '3:32 PM',
-      maghrib: '6:27 PM',
-      isha: '7:57 PM',
-      next: 'Asr in 45m',
-      nextTime: 'Adhan at 3:32 PM • Window ends 6:27 PM'
-    },
-    istanbul: {
-      fajr: '4:38 AM',
-      dhuhr: '1:12 PM',
-      asr: '4:58 PM',
-      maghrib: '8:02 PM',
-      isha: '9:32 PM',
-      next: 'Asr in 1h 05m',
-      nextTime: 'Adhan at 4:58 PM • Window ends 8:02 PM'
-    },
-    newyork: {
-      fajr: '5:02 AM',
-      dhuhr: '1:04 PM',
-      asr: '4:52 PM',
-      maghrib: '7:52 PM',
-      isha: '9:12 PM',
-      next: 'Asr in 1h 22m',
-      nextTime: 'Adhan at 4:52 PM • Window ends 7:52 PM'
-    },
-    jakarta: {
-      fajr: '4:45 AM',
-      dhuhr: '11:58 AM',
-      asr: '3:18 PM',
-      maghrib: '5:56 PM',
-      isha: '7:06 PM',
-      next: 'Asr in 30m',
-      nextTime: 'Adhan at 3:18 PM • Window ends 5:56 PM'
-    }
+    cairo: { fajr: '4:42 AM', dhuhr: '12:59 PM', asr: '4:36 PM', maghrib: '7:28 PM', isha: '8:48 PM', next: 'Asr in 52m', nextTime: 'Adhan at 4:36 PM • Window ends 7:28 PM' },
+    london: { fajr: '4:08 AM', dhuhr: '1:06 PM', asr: '5:02 PM', maghrib: '8:15 PM', isha: '9:40 PM', next: 'Asr in 1h 18m', nextTime: 'Adhan at 5:02 PM • Window ends 8:15 PM' },
+    riyadh: { fajr: '4:15 AM', dhuhr: '12:05 PM', asr: '3:32 PM', maghrib: '6:27 PM', isha: '7:57 PM', next: 'Asr in 45m', nextTime: 'Adhan at 3:32 PM • Window ends 6:27 PM' },
+    istanbul: { fajr: '4:38 AM', dhuhr: '1:12 PM', asr: '4:58 PM', maghrib: '8:02 PM', isha: '9:32 PM', next: 'Asr in 1h 05m', nextTime: 'Adhan at 4:58 PM • Window ends 8:02 PM' },
+    newyork: { fajr: '5:02 AM', dhuhr: '1:04 PM', asr: '4:52 PM', maghrib: '7:52 PM', isha: '9:12 PM', next: 'Asr in 1h 22m', nextTime: 'Adhan at 4:52 PM • Window ends 7:52 PM' },
+    jakarta: { fajr: '4:45 AM', dhuhr: '11:58 AM', asr: '3:18 PM', maghrib: '5:56 PM', isha: '7:06 PM', next: 'Asr in 30m', nextTime: 'Adhan at 3:18 PM • Window ends 5:56 PM' }
   };
 
   const cityPresetSelect = document.getElementById('cityPresetSelect');
@@ -253,28 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. Feature Showcase Tabs Switcher
-  // ------------------------------------------------------------------------
-  const showcaseTabs = document.querySelectorAll('.showcase-tab-btn');
-  const showcasePanels = document.querySelectorAll('.showcase-content-panel');
-
-  showcaseTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const targetTabId = tab.dataset.tab;
-
-      showcaseTabs.forEach(t => t.classList.remove('active'));
-      showcasePanels.forEach(p => p.classList.remove('active'));
-
-      tab.classList.add('active');
-      const targetPanel = document.getElementById(`tab-${targetTabId}`);
-      if (targetPanel) {
-        targetPanel.classList.add('active');
-      }
-    });
-  });
-
-  // ------------------------------------------------------------------------
-  // 6. Automatic OS Detection for Smart Downloads
+  // 6. OS Auto-Detection for Downloads
   // ------------------------------------------------------------------------
   const heroPrimaryDownload = document.getElementById('heroPrimaryDownload');
   const navDownloadBtn = document.getElementById('navDownloadBtn');
@@ -286,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroPrimaryDownload.innerHTML = `
         <i class="fa-brands fa-android"></i>
         <div class="btn-text-group">
-          <span class="btn-sub">Detected Android OS</span>
+          <span class="btn-sub">Android Detected</span>
           <span class="btn-main">Download APK (66.2 MB)</span>
         </div>
       `;
