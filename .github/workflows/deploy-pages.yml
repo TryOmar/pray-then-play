@@ -1,4 +1,4 @@
-name: 🌐 Deploy Showcase & Web App to GitHub Pages
+name: Deploy Showcase & Web App to GitHub Pages
 
 on:
   push:
@@ -18,16 +18,16 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: 🚀 Build & Deploy to Pages
+    name: Build & Deploy to Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: 📥 Checkout Website Repository
+      - name: Checkout website repository
         uses: actions/checkout@v4
 
-      - name: 📦 Prepare Deployment Payload
+      - name: Prepare deployment payload
         run: |
           mkdir -p _site
           
@@ -39,7 +39,7 @@ jobs:
           [ -f 404.html ] && cp 404.html _site/ || true
           touch _site/.nojekyll
 
-      - name: ⚡ Fetch Pre-built Flutter Web Client from App Release
+      - name: Download pre-built Flutter web bundle from release
         id: fetch-web-bundle
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -48,32 +48,32 @@ jobs:
           
           echo "Checking for pre-compiled pray-then-play-web-bundle.zip from TryOmar/pray-then-play..."
           if gh release download --repo TryOmar/pray-then-play --pattern "pray-then-play-web-bundle.zip" --dir web-bundle-download; then
-            echo "✅ Pre-built Web Client found! Extracting into /app/..."
+            echo "Pre-built web client found. Extracting into /app/..."
             unzip -q web-bundle-download/pray-then-play-web-bundle.zip -d _site/app
             echo "FOUND=true" >> $GITHUB_OUTPUT
           else
-            echo "⚠️ No pre-compiled web bundle found in release assets. Falling back to on-demand build."
+            echo "No pre-compiled web bundle found in release assets. Falling back to on-demand build."
             echo "FOUND=false" >> $GITHUB_OUTPUT
           fi
 
       # ---------------------------------------------------------------------
       # Fallback Build Pipeline (Only executes if no pre-built bundle exists)
       # ---------------------------------------------------------------------
-      - name: 📱 Checkout Flutter App Repository (Fallback)
+      - name: Checkout Flutter app repository (fallback)
         if: steps.fetch-web-bundle.outputs.FOUND != 'true'
         uses: actions/checkout@v4
         with:
           repository: 'TryOmar/pray-then-play'
           path: 'flutter-app'
 
-      - name: 🎯 Set up Flutter (Fallback)
+      - name: Set up Flutter SDK (fallback)
         if: steps.fetch-web-bundle.outputs.FOUND != 'true'
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
-      - name: 📱 Build Flutter Web Client (Fallback)
+      - name: Build Flutter Web client (fallback)
         if: steps.fetch-web-bundle.outputs.FOUND != 'true'
         run: |
           cd flutter-app
@@ -83,19 +83,19 @@ jobs:
           flutter build web --release --base-href "/${REPO_NAME}/app/"
           cp -r build/web/* ../_site/app/
 
-      - name: 🔗 Finalize Deployment Structure
+      - name: Finalize deployment structure
         run: |
           # Copy app index as alias for direct access
           [ -f _site/app/index.html ] && cp _site/app/index.html _site/app.html 2>/dev/null || true
 
-      - name: 📦 Configure GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: 📤 Upload Pages Artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
-      - name: 🚀 Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
