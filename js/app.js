@@ -616,7 +616,8 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.href = 'http://localhost:8086';
       btn.target = '_blank';
     } else {
-      btn.href = 'app/';
+      const basePath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+      btn.href = basePath + '/app/';
       btn.target = '_self';
     }
   });

@@ -41,7 +41,9 @@ jobs:
         run: |
           cd flutter-app
           flutter pub get
-          flutter build web --release --base-href /app/
+          REPO_NAME="${{ github.event.repository.name }}"
+          echo "Building Flutter Web with base-href /${REPO_NAME}/app/"
+          flutter build web --release --base-href "/${REPO_NAME}/app/"
 
       - name: 🏗️ Assemble Web Deployment Payload
         run: |
@@ -50,12 +52,16 @@ jobs:
           # Copy website files (HTML, CSS, JS, assets) to root of _site
           cp -r index.html styles js assets downloads _site/ 2>/dev/null || true
           
-          # Copy any additional static files if present
+          # Copy static configuration & fallback files
           [ -f vercel.json ] && cp vercel.json _site/ || true
+          [ -f 404.html ] && cp 404.html _site/ || true
           
           # Embed compiled Flutter Web App at _site/app/
           mkdir -p _site/app
           cp -r flutter-app/build/web/* _site/app/
+          
+          # Copy app index as alias for direct access
+          cp _site/app/index.html _site/app.html 2>/dev/null || true
           
           # Bypass Jekyll processing for GitHub Pages
           touch _site/.nojekyll
