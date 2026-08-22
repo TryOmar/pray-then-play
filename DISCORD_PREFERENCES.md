@@ -15,7 +15,7 @@ This document records the exact architectural standards, naming conventions, typ
    - Independent modular scripts:
      - `sync-roles.js`: Role hierarchy & permissions.
      - `sync-channels.js`: Categories, channels, and permission overwrites.
-     - `sync-onboarding.js`: Programmatic Community Onboarding & Question Prompts.
+     - `sync-onboarding.js`: Programmatic Community Onboarding, Question Prompts & Auto-Roles.
      - `sync-welcome-screen.js`: Programmatic Welcome Screen & To-Do channels.
      - `post-rules.js`, `post-info.js`, `post-roles.js`, `post-reminders.js`: Individual channel embeds.
      - `inspect-server.js`: Live server layout inspector.
@@ -34,7 +34,10 @@ This document records the exact architectural standards, naming conventions, typ
      - `Bot` (`#06B6D4` Cyan) — Integrations
      - `Supporter` (`#8B5CF6` Royal Purple) — VIPs & Donators
      - `Member` (`#99AAB5` Slate) — Default verified member
-3. **Self-Assignable Identity Categories**:
+3. **Native Auto-Member Role Pattern**:
+   - Attach the **`Member`** role to all options in Question 1 (Platforms - Pre-Join Required) of Discord Onboarding.
+   - Because answering Question 1 is mandatory to join, 100% of new members automatically receive the `Member` role instantly with zero 24/7 bot hosting required.
+4. **Self-Assignable Identity Categories**:
    - **Platforms**: `Windows User`, `Android User`, `Web User`
    - **Game Squads**: `Valorant`, `League of Legends`, `Counter-Strike 2`, `Fortnite`, `Minecraft`, `Rocket League`, `Dota 2`, `Overwatch 2`, `Chess`
    - **Languages / Regions**: `Arabic`, `English`, `French`, `German`, `Spanish`, `Turkish`, `Urdu`, `Indonesian`
@@ -50,10 +53,10 @@ This document records the exact architectural standards, naming conventions, typ
 2. **Default Channels (7 Public Channels)**:
    - `#💎・info`, `#📜・rules`, `#📢・announcements`, `#🌙・reminders`, `#💬・general`, `#💡・feedback`, `#💻・github`.
 3. **4 Standard Prompts Configured**:
-   - **Prompt 1 (Platforms)**: Pre-join, Required (`Windows User`, `Android User`, `Web User`).
-   - **Prompt 2 (Games)**: Pre-join, Optional (All 9 game squads).
-   - **Prompt 3 (Languages)**: Post-join, Channels & Roles (All 8 language communities).
-   - **Prompt 4 (Notifications)**: Post-join, Channels & Roles (`App Releases & Updates`, `Announcements`, `Community Events`).
+   - **Prompt 1 (Platforms & Auto-Member)**: Pre-join, Required (`[Windows User, Member]`, `[Android User, Member]`, `[Web User, Member]`).
+   - **Prompt 2 (Games)**: Pre-join, Optional (All 9 game squads with visual icons).
+   - **Prompt 3 (Languages)**: Post-join, Channels & Roles (All 8 language communities with visual icons).
+   - **Prompt 4 (Notifications)**: Post-join, Channels & Roles (`App Releases & Updates`, `Announcements`, `Community Events` with visual icons).
 4. **Server Guide Standards**:
    - **Welcome Sign Message**:
      > *“Assalamu Alaikum! Welcome to Pray Then Play. Salah first. Gaming second. Follow the tasks below to get started!”*
