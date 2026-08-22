@@ -52,11 +52,12 @@ This document records the exact architectural standards, naming conventions, typ
    - Welcome screen is configured via `npm run sync:welcome` (`PATCH /guilds/{guildId}/welcome-screen`).
 2. **Default Channels (7 Public Channels)**:
    - `#💎・info`, `#📜・rules`, `#📢・announcements`, `#🌙・reminders`, `#💬・general`, `#💡・feedback`, `#💻・github`.
-3. **4 Standard Prompts Configured**:
-   - **Prompt 1 (Platforms & Auto-Member)**: Pre-join, Required (`[Windows User, Member]`, `[Android User, Member]`, `[Web User, Member]`).
-   - **Prompt 2 (Games)**: Pre-join, Optional (All 9 game squads with visual icons).
-   - **Prompt 3 (Languages)**: Post-join, Channels & Roles (All 8 language communities with visual icons).
-   - **Prompt 4 (Notifications)**: Post-join, Channels & Roles (`App Releases & Updates`, `Announcements`, `Community Events` with visual icons).
+3. **4-Step Pre-Join Onboarding Sequence (`in_onboarding: true`)**:
+   - **Step 1 (Platforms & Auto-Member)**: Pre-join, Required (`[Windows User, Member]`, `[Android User, Member]`, `[Web User, Member]`).
+   - **Step 2 (Games)**: Pre-join, Optional (All 9 game squads with visual icons).
+   - **Step 3 (Languages)**: Pre-join, Optional (All 8 language communities with visual icons).
+   - **Step 4 (Notifications)**: Pre-join, Optional (`App Releases & Updates`, `Announcements`, `Community Events` with visual icons).
+   *(All 4 questions also remain accessible in the "Channels & Roles" page for post-join editing)*
 4. **Server Guide Standards**:
    - **Welcome Sign Message**:
      > *“Assalamu Alaikum! Welcome to Pray Then Play. Salah first. Gaming second. Follow the tasks below to get started!”*
