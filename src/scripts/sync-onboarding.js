@@ -47,7 +47,7 @@ export async function syncOnboarding(client, guild) {
   const memberRoleId = getRoleId('Member');
   console.log(`  + Auto-Role: Member (${memberRoleId})`);
 
-  // 4. Build 4 Onboarding Prompts (Prompt 1 attaches Member role automatically)
+  // 4. Build 4 Pre-Join Onboarding Prompts (all in_onboarding: true)
   const prompts = [
     // Prompt 1: Platforms (Pre-Join, Required -> Auto-assigns Platform + Member role)
     {
@@ -193,13 +193,13 @@ export async function syncOnboarding(client, guild) {
       ],
     },
 
-    // Prompt 3: Language Communities (Post-Join, Optional)
+    // Prompt 3: Language Communities (Pre-Join, Optional)
     {
       id: SnowflakeUtil.generate().toString(),
       title: 'Which language community would you like to join?',
       single_select: false,
       required: false,
-      in_onboarding: false,
+      in_onboarding: true,
       type: 0,
       options: [
         {
@@ -285,13 +285,13 @@ export async function syncOnboarding(client, guild) {
       ],
     },
 
-    // Prompt 4: Notifications (Post-Join, Optional)
+    // Prompt 4: Notifications (Pre-Join, Optional)
     {
       id: SnowflakeUtil.generate().toString(),
       title: 'Which notification alerts do you want to receive?',
       single_select: false,
       required: false,
-      in_onboarding: false,
+      in_onboarding: true,
       type: 0,
       options: [
         {
@@ -328,7 +328,7 @@ export async function syncOnboarding(client, guild) {
     },
   ];
 
-  console.log('\n[Onboarding] Pushing Onboarding with Auto-Member Role to Discord API...');
+  console.log('\n[Onboarding] Pushing 4 Pre-Join Prompts to Discord API...');
 
   const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 
@@ -345,10 +345,10 @@ export async function syncOnboarding(client, guild) {
     });
 
     console.log('\n======================================================');
-    console.log('🎉 [SUCCESS] Member Auto-Role Configured in Onboarding!');
+    console.log('🎉 [SUCCESS] 4-Step Pre-Join Onboarding is LIVE!');
     console.log('======================================================');
     console.log(`- Status: ${response.enabled ? 'ENABLED' : 'CONFIGURED'}`);
-    console.log(`- Prompts: ${response.prompts?.length}`);
+    console.log(`- Pre-Join Prompts: ${response.prompts?.filter(p => p.in_onboarding).length}/4`);
     console.log(`- Default Channels: ${response.default_channel_ids?.length}`);
     return true;
   } catch (error) {
