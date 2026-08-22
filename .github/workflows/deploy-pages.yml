@@ -28,19 +28,32 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare deployment payload
+        id: prepare-payload
         run: |
           mkdir -p _site
           
           # Copy static website files (HTML, CSS, JS, assets, downloads)
           cp -r index.html styles js assets downloads _site/ 2>/dev/null || true
           
+          # Check for in-repository pre-built Flutter web bundle
+          if [ -d app ] && [ -f app/index.html ]; then
+            echo "Pre-built web app found in repository app/ directory. Copying to _site/app/..."
+            mkdir -p _site/app
+            cp -r app/* _site/app/
+            echo "BUNDLE_SOURCE=repo" >> $GITHUB_OUTPUT
+          else
+            echo "No pre-built app/ directory found in repo."
+            echo "BUNDLE_SOURCE=none" >> $GITHUB_OUTPUT
+          fi
+          
           # Copy configuration and SPA routing fallbacks
           [ -f vercel.json ] && cp vercel.json _site/ || true
           [ -f 404.html ] && cp 404.html _site/ || true
           touch _site/.nojekyll
 
-      - name: Download pre-built Flutter web bundle from release
+      - name: Download pre-built Flutter web bundle from release (if needed)
         id: fetch-web-bundle
+        if: steps.prepare-payload.outputs.BUNDLE_SOURCE == 'none'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -48,13 +61,8 @@ jobs:
           
           echo "Checking for pre-compiled pray-then-play-web-bundle.zip from TryOmar/pray-then-play..."
           if gh release download --repo TryOmar/pray-then-play --pattern "pray-then-play-web-bundle.zip" --dir web-bundle-download; then
-            echo "Pre-built web client found. Extracting into /app/..."
+            echo "Pre-built web client found in release assets. Extracting into /app/..."
             python3 -c "import zipfile; zipfile.ZipFile('web-bundle-download/pray-then-play-web-bundle.zip').extractall('_site/app')"
-            
-            REPO_NAME="${GITHUB_REPOSITORY#*/}"
-            [ -z "$REPO_NAME" ] && REPO_NAME="pray-then-play-website"
-            sed -i -E "s|<base href=\"[^\"]*\">|<base href=\"/${REPO_NAME}/app/\">|g" _site/app/index.html || true
-            
             echo "FOUND=true" >> $GITHUB_OUTPUT
           else
             echo "No pre-compiled web bundle found in release assets. Falling back to on-demand build."
@@ -65,21 +73,21 @@ jobs:
       # Fallback Build Pipeline (Only executes if no pre-built bundle exists)
       # ---------------------------------------------------------------------
       - name: Checkout Flutter app repository (fallback)
-        if: steps.fetch-web-bundle.outputs.FOUND != 'true'
+        if: steps.prepare-payload.outputs.BUNDLE_SOURCE == 'none' && steps.fetch-web-bundle.outputs.FOUND != 'true'
         uses: actions/checkout@v4
         with:
           repository: 'TryOmar/pray-then-play'
           path: 'flutter-app'
 
       - name: Set up Flutter SDK (fallback)
-        if: steps.fetch-web-bundle.outputs.FOUND != 'true'
+        if: steps.prepare-payload.outputs.BUNDLE_SOURCE == 'none' && steps.fetch-web-bundle.outputs.FOUND != 'true'
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
       - name: Build Flutter Web client (fallback)
-        if: steps.fetch-web-bundle.outputs.FOUND != 'true'
+        if: steps.prepare-payload.outputs.BUNDLE_SOURCE == 'none' && steps.fetch-web-bundle.outputs.FOUND != 'true'
         run: |
           cd flutter-app
           flutter pub get
@@ -87,12 +95,19 @@ jobs:
           [ -z "$REPO_NAME" ] && REPO_NAME="pray-then-play-website"
           echo "Building Flutter Web with base-href /${REPO_NAME}/app/"
           flutter build web --release --base-href "/${REPO_NAME}/app/"
+          mkdir -p ../_site/app
           cp -r build/web/* ../_site/app/
 
-      - name: Finalize deployment structure
+      - name: Configure base href and finalize deployment structure
         run: |
-          # Copy app index as alias for direct access
-          [ -f _site/app/index.html ] && cp _site/app/index.html _site/app.html 2>/dev/null || true
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          [ -z "$REPO_NAME" ] && REPO_NAME="pray-then-play-website"
+          
+          if [ -f _site/app/index.html ]; then
+            echo "Configuring base href for GitHub Pages deployment: /${REPO_NAME}/app/"
+            sed -i -E "s|<base href=\"[^\"]*\">|<base href=\"/${REPO_NAME}/app/\">|g" _site/app/index.html || true
+            cp _site/app/index.html _site/app.html 2>/dev/null || true
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
