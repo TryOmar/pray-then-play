@@ -15,6 +15,8 @@ This document records the exact architectural standards, naming conventions, typ
    - Independent modular scripts:
      - `sync-roles.js`: Role hierarchy & permissions.
      - `sync-channels.js`: Categories, channels, and permission overwrites.
+     - `sync-onboarding.js`: Programmatic Community Onboarding & Question Prompts.
+     - `sync-welcome-screen.js`: Programmatic Welcome Screen & To-Do channels.
      - `post-rules.js`, `post-info.js`, `post-roles.js`, `post-reminders.js`: Individual channel embeds.
      - `inspect-server.js`: Live server layout inspector.
 
@@ -40,7 +42,31 @@ This document records the exact architectural standards, naming conventions, typ
 
 ---
 
-## 📁 3. Category & Channel Naming Conventions & Ordering
+## 🚀 3. Discord Community Onboarding & Server Guide Standards
+
+1. **Programmatic API Provisioning**:
+   - Discord's native onboarding is configured automatically via `npm run sync:onboarding` (`PUT /guilds/{id}/onboarding`).
+   - Welcome screen is configured via `npm run sync:welcome` (`PATCH /guilds/{guildId}/welcome-screen`).
+2. **Default Channels (7 Public Channels)**:
+   - `#💎・info`, `#📜・rules`, `#📢・announcements`, `#🌙・reminders`, `#💬・general`, `#💡・feedback`, `#💻・github`.
+3. **4 Standard Prompts Configured**:
+   - **Prompt 1 (Platforms)**: Pre-join, Required (`Windows User`, `Android User`, `Web User`).
+   - **Prompt 2 (Games)**: Pre-join, Optional (All 9 game squads).
+   - **Prompt 3 (Languages)**: Post-join, Channels & Roles (All 8 language communities).
+   - **Prompt 4 (Notifications)**: Post-join, Channels & Roles (`App Releases & Updates`, `Announcements`, `Community Events`).
+4. **Server Guide Standards**:
+   - **Welcome Sign Message**:
+     > *“Assalamu Alaikum! Welcome to Pray Then Play. Salah first. Gaming second. Follow the tasks below to get started!”*
+   - **4 Simple Action Tasks**:
+     1. `Read the Rules` → `#📜・rules`
+     2. `Explore the App` → `#💎・info`
+     3. `Pick your Roles` → `#🎭・roles`
+     4. `Say Salam in General` → `#💬・general`
+   - **Resource Pages**: Read-only channels added to Server Guide resources (`#info`, `#rules`, `#announcements`, `#reminders`, `#github`, `#roles`).
+
+---
+
+## 📁 4. Category & Channel Naming Conventions & Ordering
 
 1. **Single-Word, Crisp Channel Names**:
    - Prefer single-word or short names over long descriptive titles.
@@ -63,53 +89,42 @@ This document records the exact architectural standards, naming conventions, typ
 
 ---
 
-## 📜 4. Embed Typography & Formatting Standards
+## 📜 5. Embed Typography & Formatting Standards
 
-1. **Ultra-Minimalist & Scannable Content**:
-   - Keep descriptions and cards short and punchy. Avoid dense multi-line paragraphs.
-2. **2-Line Key/Value Format (Zero Line-Wrapping)**:
+1. **⚠️ CRITICAL: CHANNEL MENTIONS IN EMBED TEXT**:
+   - **ALWAYS resolve and inject the real numeric Discord Channel ID: `<#CHANNEL_ID>`** (e.g. `<#1540619706380189727>`).
+   - **NEVER** write channel names inside mention brackets like `<#feedback>` or `<#feedback-and-bugs>` because Discord will not resolve them and they will display as broken, unclickable raw text.
+2. **Ultra-Minimalist & Scannable Content**:
+   - Keep descriptions and cards short, punchy, and summarized. Avoid dense multi-line paragraphs.
+3. **2-Line Key/Value Format (Zero Line-Wrapping)**:
    - When presenting links or structured features, format with **Bold Key on Line 1** and **Link/Value on Line 2**, followed by a blank space (`\n\n`).
    - This prevents links and values from breaking awkwardly onto new lines on mobile and smaller desktop screens.
-   - Example:
-     ```markdown
-     **💻 1. GitHub Repository**
-     [Source Code & Contributions](https://github.com/TryOmar/pray-then-play)
-
-     **🌐 2. Official Website**
-     [GitHub Pages Portal](https://tryomar.github.io/pray-then-play-website/)
-
-     **🚀 3. Web Application**
-     [Online Simulator & Dashboard](https://tryomar.github.io/pray-then-play-website/app)
-
-     **📦 4. Application Releases**
-     [Download APK & Windows Setup](https://github.com/TryOmar/pray-then-play/releases)
-     ```
-3. **Modular 4-Card Architecture for `#info`**:
-   - Complex informational channels (like `#info`) should be split into **4 distinct, focused sequential cards**:
+4. **Modular 4-Card Architecture for `#info`**:
+   - Split complex informational channels (like `#info`) into **4 distinct, focused sequential cards**:
      - **Card 1 (Hero Card)**: Banner image, brand mission & tagline (*"Salah first. Gaming second."*).
      - **Card 2 (Features Card)**: Clean 2-line feature highlights with spacing.
      - **Card 3 (Official Links & Releases Card)**: 2-line official links and releases.
      - **Card 4 (Support & Sponsorship Card)**: 2-line donation platforms + Action Buttons.
-4. **Domain Handling**:
+5. **Domain Handling**:
    - Do **not** use un-registered / un-configured custom domains. Always use the active GitHub Pages or repository links directly.
-5. **Standard Project Link Order**:
+6. **Standard Project Link Order**:
    1. 💻 **GitHub Repository**
    2. 🌐 **Official Website** (`GitHub Pages Portal`)
    3. 🚀 **Web Application** (`GitHub Pages Web App`)
    4. 📦 **Releases (APK & Windows .exe)**
    5. ☕ **Support & Donations** (`Buy Me a Coffee`, `PayPal`, `GitHub Sponsors`)
-6. **Interactive Action Button Rows**:
+7. **Interactive Action Button Rows**:
    - Row 1: Direct Project Links & Releases (`[💻 GitHub]`, `[🌐 Website]`, `[🚀 Web App]`, `[📦 Releases]`).
    - Row 2: Donations & Sponsorship (`[☕ Buy Me a Coffee]`, `[💳 PayPal]`, `[💖 GitHub Sponsor]`).
 
 ---
 
-## 📌 5. Standard Server Blueprint Template
+## 📌 6. Standard Server Blueprint Template
 
 ```
 ⛩️・SANCTUARY (Read-Only)
 ├── 1. #💎・info          -> 4 Modular Cards (Hero, Features, Links & Releases, Sponsorship)
-├── 2. #📜・rules         -> Minimalist 4-Tenet Code of Conduct
+├── 2. #📜・rules         -> Minimalist 4-Tenet Code of Conduct (Live <#CHANNEL_ID> mentions)
 ├── 3. #📢・announcements -> Official Updates & Releases
 ├── 4. #🌙・reminders     -> Prophetic Hadith & Reflection
 └── 5. #🎭・roles         -> 4 Step-by-Step Multi-Select Menus
