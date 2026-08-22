@@ -1,19 +1,24 @@
-{
+﻿{
   "name": "pray-then-play-discord",
   "version": "2.0.0",
-  "description": "Official Discord Automation, Server Architect & Salah Companion for Pray Then Play Community",
+  "description": "Modular Discord Server Architect & Community Engine for Pray Then Play",
   "main": "src/index.js",
+  "type": "module",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "nodemon src/index.js",
+    "inspect": "node src/scripts/inspect-server.js",
+    "sync:roles": "node src/scripts/sync-roles.js",
+    "sync:channels": "node src/scripts/sync-channels.js",
+    "post:rules": "node src/scripts/post-rules.js",
+    "post:info": "node src/scripts/post-info.js",
+    "post:roles": "node src/scripts/post-roles.js",
+    "post:reminders": "node src/scripts/post-reminders.js",
+    "deploy:all": "node src/scripts/deploy-all.js",
     "deploy-commands": "node src/scripts/deploy-commands.js",
-    "deploy-server": "node src/scripts/deploy-server.js"
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
   },
   "dependencies": {
-    "discord.js": "^14.14.1",
-    "dotenv": "^16.4.5"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.0"
+    "discord.js": "^14.17.3",
+    "dotenv": "^16.4.7"
   }
 }
