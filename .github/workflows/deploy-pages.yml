@@ -78,7 +78,8 @@ jobs:
         run: |
           cd flutter-app
           flutter pub get
-          REPO_NAME="${{ github.event.repository.name }}"
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          [ -z "$REPO_NAME" ] && REPO_NAME="pray-then-play-website"
           echo "Building Flutter Web with base-href /${REPO_NAME}/app/"
           flutter build web --release --base-href "/${REPO_NAME}/app/"
           cp -r build/web/* ../_site/app/
