@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "pray-then-play-discord",
   "version": "2.0.0",
   "description": "Modular Discord Server Architect & Community Engine for Pray Then Play",
@@ -12,6 +12,8 @@
     "post:info": "node src/scripts/post-info.js",
     "post:roles": "node src/scripts/post-roles.js",
     "post:reminders": "node src/scripts/post-reminders.js",
+    "sync:onboarding": "node src/scripts/sync-onboarding.js",
+    "sync:welcome": "node src/scripts/sync-welcome-screen.js",
     "deploy:all": "node src/scripts/deploy-all.js",
     "deploy-commands": "node src/scripts/deploy-commands.js",
     "start": "node src/index.js",
