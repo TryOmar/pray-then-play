@@ -44,9 +44,12 @@ export async function syncOnboarding(client, guild) {
     return role ? role.id : null;
   };
 
-  // 4. Build 4 Onboarding Prompts with verified emoji properties
+  const memberRoleId = getRoleId('Member');
+  console.log(`  + Auto-Role: Member (${memberRoleId})`);
+
+  // 4. Build 4 Onboarding Prompts (Prompt 1 attaches Member role automatically)
   const prompts = [
-    // Prompt 1: Platforms (Pre-Join, Required)
+    // Prompt 1: Platforms (Pre-Join, Required -> Auto-assigns Platform + Member role)
     {
       id: SnowflakeUtil.generate().toString(),
       title: 'What platform do you use Pray Then Play on?',
@@ -62,7 +65,7 @@ export async function syncOnboarding(client, guild) {
           emoji_name: '🪟',
           emoji_id: null,
           emoji_animated: false,
-          role_ids: [getRoleId('Windows User')].filter(Boolean),
+          role_ids: [getRoleId('Windows User'), memberRoleId].filter(Boolean),
           channel_ids: [],
         },
         {
@@ -72,7 +75,7 @@ export async function syncOnboarding(client, guild) {
           emoji_name: '📱',
           emoji_id: null,
           emoji_animated: false,
-          role_ids: [getRoleId('Android User')].filter(Boolean),
+          role_ids: [getRoleId('Android User'), memberRoleId].filter(Boolean),
           channel_ids: [],
         },
         {
@@ -82,7 +85,7 @@ export async function syncOnboarding(client, guild) {
           emoji_name: '🌐',
           emoji_id: null,
           emoji_animated: false,
-          role_ids: [getRoleId('Web User')].filter(Boolean),
+          role_ids: [getRoleId('Web User'), memberRoleId].filter(Boolean),
           channel_ids: [],
         },
       ],
@@ -325,7 +328,7 @@ export async function syncOnboarding(client, guild) {
     },
   ];
 
-  console.log('\n[Onboarding] Pushing 4 Prompts with Verified Emojis to Discord API...');
+  console.log('\n[Onboarding] Pushing Onboarding with Auto-Member Role to Discord API...');
 
   const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 
@@ -342,10 +345,10 @@ export async function syncOnboarding(client, guild) {
     });
 
     console.log('\n======================================================');
-    console.log('🎉 [SUCCESS] Community Onboarding with Icons is LIVE!');
+    console.log('🎉 [SUCCESS] Member Auto-Role Configured in Onboarding!');
     console.log('======================================================');
     console.log(`- Status: ${response.enabled ? 'ENABLED' : 'CONFIGURED'}`);
-    console.log(`- Total Prompts: ${response.prompts?.length}`);
+    console.log(`- Prompts: ${response.prompts?.length}`);
     console.log(`- Default Channels: ${response.default_channel_ids?.length}`);
     return true;
   } catch (error) {
