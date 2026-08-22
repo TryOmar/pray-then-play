@@ -14,7 +14,7 @@ export async function syncOnboarding(client, guild) {
   const hasCommunity = guild.features.includes('COMMUNITY');
   console.log(`[Status] Community Feature Enabled: ${hasCommunity ? 'YES' : 'NO'}`);
 
-  // 2. Resolve default public channels (minimum 7 public channels)
+  // 2. Resolve default public channels
   const targetChannelNames = [
     '💎・info',
     '📜・rules',
@@ -44,7 +44,7 @@ export async function syncOnboarding(client, guild) {
     return role ? role.id : null;
   };
 
-  // 4. Build 4 Onboarding Prompts with generated snowflake IDs
+  // 4. Build 4 Onboarding Prompts with verified emoji properties
   const prompts = [
     // Prompt 1: Platforms (Pre-Join, Required)
     {
@@ -60,6 +60,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Windows Desktop',
           description: 'Uses the Windows desktop application',
           emoji_name: '🪟',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Windows User')].filter(Boolean),
           channel_ids: [],
         },
@@ -68,6 +70,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Android App & Widgets',
           description: 'Uses the Android APK and home widgets',
           emoji_name: '📱',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Android User')].filter(Boolean),
           channel_ids: [],
         },
@@ -76,6 +80,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Web Browser',
           description: 'Uses the Web App & Online Simulator',
           emoji_name: '🌐',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Web User')].filter(Boolean),
           channel_ids: [],
         },
@@ -96,6 +102,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Valorant',
           description: 'Tactical 5v5 FPS',
           emoji_name: '🎯',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Valorant')].filter(Boolean),
           channel_ids: [],
         },
@@ -104,6 +112,8 @@ export async function syncOnboarding(client, guild) {
           title: 'League of Legends',
           description: 'MOBA competitive matches',
           emoji_name: '⚔️',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('League of Legends')].filter(Boolean),
           channel_ids: [],
         },
@@ -112,6 +122,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Counter-Strike 2',
           description: 'CS2 competitive matches',
           emoji_name: '💣',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Counter-Strike 2')].filter(Boolean),
           channel_ids: [],
         },
@@ -120,6 +132,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Fortnite',
           description: 'Battle Royale & creative modes',
           emoji_name: '🪂',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Fortnite')].filter(Boolean),
           channel_ids: [],
         },
@@ -128,6 +142,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Minecraft',
           description: 'Survival & creative servers',
           emoji_name: '⛏️',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Minecraft')].filter(Boolean),
           channel_ids: [],
         },
@@ -136,6 +152,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Rocket League',
           description: 'Soccar aerial warfare',
           emoji_name: '⚽',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Rocket League')].filter(Boolean),
           channel_ids: [],
         },
@@ -144,6 +162,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Dota 2',
           description: 'Strategy & team warfare',
           emoji_name: '🛡️',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Dota 2')].filter(Boolean),
           channel_ids: [],
         },
@@ -152,6 +172,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Overwatch 2',
           description: 'Hero team shooter',
           emoji_name: '🔥',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Overwatch 2')].filter(Boolean),
           channel_ids: [],
         },
@@ -160,6 +182,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Chess',
           description: 'Tactical chess matches',
           emoji_name: '♟️',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Chess')].filter(Boolean),
           channel_ids: [],
         },
@@ -180,6 +204,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Arabic (العربية)',
           description: 'Arabic language community',
           emoji_name: '🌙',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Arabic')].filter(Boolean),
           channel_ids: [],
         },
@@ -188,6 +214,8 @@ export async function syncOnboarding(client, guild) {
           title: 'English',
           description: 'English language community',
           emoji_name: '🌍',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('English')].filter(Boolean),
           channel_ids: [],
         },
@@ -196,6 +224,8 @@ export async function syncOnboarding(client, guild) {
           title: 'French (Français)',
           description: 'French language community',
           emoji_name: '🇫🇷',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('French')].filter(Boolean),
           channel_ids: [],
         },
@@ -204,6 +234,8 @@ export async function syncOnboarding(client, guild) {
           title: 'German (Deutsch)',
           description: 'German language community',
           emoji_name: '🇩🇪',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('German')].filter(Boolean),
           channel_ids: [],
         },
@@ -212,6 +244,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Spanish (Español)',
           description: 'Spanish language community',
           emoji_name: '🇪🇸',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Spanish')].filter(Boolean),
           channel_ids: [],
         },
@@ -220,6 +254,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Turkish (Türkçe)',
           description: 'Turkish language community',
           emoji_name: '🇹🇷',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Turkish')].filter(Boolean),
           channel_ids: [],
         },
@@ -228,6 +264,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Urdu (اردو)',
           description: 'Urdu language community',
           emoji_name: '🇵🇰',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Urdu')].filter(Boolean),
           channel_ids: [],
         },
@@ -236,6 +274,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Indonesian (Bahasa Indonesia)',
           description: 'Indonesian language community',
           emoji_name: '🇮🇩',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Indonesian')].filter(Boolean),
           channel_ids: [],
         },
@@ -256,6 +296,8 @@ export async function syncOnboarding(client, guild) {
           title: 'App Releases & Updates',
           description: 'Alerts when new Windows, APK, or Web versions drop',
           emoji_name: '🚀',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('App Releases & Updates')].filter(Boolean),
           channel_ids: [],
         },
@@ -264,6 +306,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Announcements & Milestones',
           description: 'Major ecosystem announcements & milestone news',
           emoji_name: '📢',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Announcements')].filter(Boolean),
           channel_ids: [],
         },
@@ -272,6 +316,8 @@ export async function syncOnboarding(client, guild) {
           title: 'Community Events',
           description: 'Tournaments, community nights & Q&As',
           emoji_name: '🎉',
+          emoji_id: null,
+          emoji_animated: false,
           role_ids: [getRoleId('Community Events')].filter(Boolean),
           channel_ids: [],
         },
@@ -279,7 +325,7 @@ export async function syncOnboarding(client, guild) {
     },
   ];
 
-  console.log('\n[Onboarding] Pushing 4 Prompts & Default Channels to Discord API...');
+  console.log('\n[Onboarding] Pushing 4 Prompts with Verified Emojis to Discord API...');
 
   const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 
@@ -296,7 +342,7 @@ export async function syncOnboarding(client, guild) {
     });
 
     console.log('\n======================================================');
-    console.log('🎉 [SUCCESS] Community Onboarding is LIVE & Configured!');
+    console.log('🎉 [SUCCESS] Community Onboarding with Icons is LIVE!');
     console.log('======================================================');
     console.log(`- Status: ${response.enabled ? 'ENABLED' : 'CONFIGURED'}`);
     console.log(`- Total Prompts: ${response.prompts?.length}`);
