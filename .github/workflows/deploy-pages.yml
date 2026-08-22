@@ -49,7 +49,7 @@ jobs:
           echo "Checking for pre-compiled pray-then-play-web-bundle.zip from TryOmar/pray-then-play..."
           if gh release download --repo TryOmar/pray-then-play --pattern "pray-then-play-web-bundle.zip" --dir web-bundle-download; then
             echo "Pre-built web client found. Extracting into /app/..."
-            unzip -q web-bundle-download/pray-then-play-web-bundle.zip -d _site/app
+            python3 -c "import zipfile; zipfile.ZipFile('web-bundle-download/pray-then-play-web-bundle.zip').extractall('_site/app')"
             
             REPO_NAME="${GITHUB_REPOSITORY#*/}"
             [ -z "$REPO_NAME" ] && REPO_NAME="pray-then-play-website"
