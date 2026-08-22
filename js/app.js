@@ -665,20 +665,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 10. Smart Web App Link Resolution
   // ------------------------------------------------------------------------
   const webAppLaunchBtns = document.querySelectorAll('.web-app-launch-btn');
-  const isLocalDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  const isFileProtocol = window.location.protocol === 'file:';
-
   webAppLaunchBtns.forEach(btn => {
-    if (isFileProtocol) {
-      btn.href = 'http://localhost:8086';
-      btn.target = '_blank';
-    } else if (isLocalDev && window.location.port !== '8086') {
-      btn.href = 'http://localhost:8086';
-      btn.target = '_blank';
-    } else {
-      const basePath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-      btn.href = basePath + '/app/';
-      btn.target = '_self';
-    }
+    const basePath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+    btn.href = (basePath ? basePath : '') + '/app/';
+    btn.target = '_self';
   });
 });

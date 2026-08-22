@@ -50,6 +50,11 @@ jobs:
           if gh release download --repo TryOmar/pray-then-play --pattern "pray-then-play-web-bundle.zip" --dir web-bundle-download; then
             echo "Pre-built web client found. Extracting into /app/..."
             unzip -q web-bundle-download/pray-then-play-web-bundle.zip -d _site/app
+            
+            REPO_NAME="${GITHUB_REPOSITORY#*/}"
+            [ -z "$REPO_NAME" ] && REPO_NAME="pray-then-play-website"
+            sed -i -E "s|<base href=\"[^\"]*\">|<base href=\"/${REPO_NAME}/app/\">|g" _site/app/index.html || true
+            
             echo "FOUND=true" >> $GITHUB_OUTPUT
           else
             echo "No pre-compiled web bundle found in release assets. Falling back to on-demand build."
