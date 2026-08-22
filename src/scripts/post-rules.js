@@ -13,23 +13,28 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function postRules(guild) {
   console.log('\n[Rules] Deploying Rules Embed to #rules...');
+
   const rulesChannel = guild.channels.cache.find(
     (c) => c.isTextBased() && (c.name.includes('rules') || c.name === 'rules')
   );
+
   if (!rulesChannel) {
     console.error(`Rules channel not found in ${guild.name}`);
     return false;
   }
+
   try {
-    const messages = await rulesChannel.messages.fetch({ limit: 15 });
+    const messages = await rulesChannel.messages.fetch({ limit: 10 });
     for (const msg of messages.values()) {
       await msg.delete();
       await delay(200);
     }
   } catch (e) {}
 
+  const embed = createRulesEmbed(guild);
+
   const payload = {
-    embeds: [createRulesEmbed()],
+    embeds: [embed],
     files: [
       { attachment: path.join(assetsDir, 'app_icon.png'), name: 'app_icon.png' },
       { attachment: path.join(assetsDir, 'banner_hero.png'), name: 'banner_hero.png' },
@@ -37,7 +42,7 @@ export async function postRules(guild) {
   };
 
   await rulesChannel.send(payload);
-  console.log(`[SUCCESS] Published Rules Embed in #${rulesChannel.name}`);
+  console.log(`[SUCCESS] Published Rules Embed with Live Channel Mentions in #${rulesChannel.name}`);
   return true;
 }
 
