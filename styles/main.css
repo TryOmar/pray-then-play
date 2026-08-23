@@ -1093,6 +1093,7 @@ h1, h2, h3, h4, .brand-text {
   transform: translateX(-50%);
   z-index: 5;
   pointer-events: none;
+  transition: left 0.4s linear;
 }
 
 .pgt-now-badge {

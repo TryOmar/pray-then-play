@@ -1034,8 +1034,6 @@ document.addEventListener('DOMContentLoaded', () => {
       second: '2-digit'
     });
   }
-  setInterval(updateClock, 1000);
-  updateClock();
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 30) {
@@ -2616,4 +2614,100 @@ document.addEventListener('DOMContentLoaded', () => {
   // Apply initial language & start location lookup
   setLanguage(initLang);
   handleAutoDetectLocation();
+
+  // ------------------------------------------------------------------------
+  // 14. Real-Time Live Ticker & Tab Lifecycle Manager
+  // Actively updates clock, countdowns, 24H laser needle, queue checks,
+  // session planner milestones, and language previews in real-time.
+  // Immediately recalculates everything when user returns to the tab.
+  // ------------------------------------------------------------------------
+  let lastTickerMinute = -1;
+  let lastTickerDay = -1;
+
+  function updateLiveNumbers(force = false) {
+    const now = new Date();
+    const currentMinute = now.getMinutes();
+    const currentDay = now.getDate();
+
+    // 1. Live Clock updates every second
+    if (liveClock) {
+      liveClock.textContent = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    // 2. High-precision continuous 24H Laser Needle movement
+    const totalMinutes = 1440;
+    const nowMinutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+    const nowPct = Math.min(100, Math.max(0, (nowMinutes / totalMinutes) * 100));
+    const pgtNowNeedle = document.getElementById('pgtNowNeedle');
+    if (pgtNowNeedle) {
+      pgtNowNeedle.style.left = `${nowPct.toFixed(3)}%`;
+    }
+
+    // 3. Handle midnight / calendar day rollover
+    if (lastTickerDay !== -1 && lastTickerDay !== currentDay) {
+      if (currentActiveSchedule && currentActiveSchedule.lat && currentActiveSchedule.lng) {
+        const calc = computeAstronomicalPrayerTimes(currentActiveSchedule.lat, currentActiveSchedule.lng);
+        currentActiveSchedule = { ...currentActiveSchedule, ...calc };
+      }
+      force = true;
+    }
+    lastTickerDay = currentDay;
+
+    // 4. Minute-level & state-level dynamic calculations
+    const minuteChanged = currentMinute !== lastTickerMinute;
+    if (minuteChanged || force) {
+      lastTickerMinute = currentMinute;
+
+      // Update Hero HUD, Timeline Progress Bar %, and 24H Timeline countdown chips
+      if (currentActiveSchedule) {
+        updatePrayerHighlightsAndCountdown(currentActiveSchedule);
+      }
+
+      // Update Queue Check game modes, durations, surplus minutes, and safety verdicts
+      if (typeof renderRecommendedGameActivities === 'function') {
+        renderRecommendedGameActivities();
+      }
+
+      // Update Interactive Session Timeline interval milestones & timestamps
+      if (typeof renderSessionTimeline === 'function') {
+        renderSessionTimeline();
+      }
+
+      // Update Language showcase preview card countdown
+      if (typeof updateLanguagePreview === 'function') {
+        updateLanguagePreview(currentActiveLang);
+      }
+    }
+  }
+
+  // Initial immediate live sync
+  updateLiveNumbers(true);
+
+  // Active 1-second continuous ticker
+  setInterval(() => {
+    updateLiveNumbers(false);
+  }, 1000);
+
+  // Tab Return / Window Focus Lifecycle Listeners (Instant refresh on tab resume)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      updateLiveNumbers(true);
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    updateLiveNumbers(true);
+  });
+
+  window.addEventListener('pageshow', () => {
+    updateLiveNumbers(true);
+  });
+
+  window.addEventListener('online', () => {
+    updateLiveNumbers(true);
+  });
 });
