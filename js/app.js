@@ -2189,12 +2189,128 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function formatTimelineDuration(minutes, lang, short = false) {
+    const m = Math.max(0, Math.round(minutes));
+    const h = Math.floor(m / 60);
+    const remM = m % 60;
+    const l = lang || currentActiveLang || 'en';
+
+    if (short) {
+      if (l === 'ar') {
+        if (h > 0 && remM > 0) return `${h}س ${remM}د`;
+        if (h > 0) return `${h}س`;
+        return `${remM}د`;
+      }
+      if (l === 'ur') {
+        if (h > 0 && remM > 0) return `${h}گھنٹے ${remM}منٹ`;
+        if (h > 0) return `${h}گھنٹے`;
+        return `${remM}منٹ`;
+      }
+      if (l === 'tr') {
+        if (h > 0 && remM > 0) return `${h} sa ${remM} dk`;
+        if (h > 0) return `${h} sa`;
+        return `${remM} dk`;
+      }
+      if (l === 'de') {
+        if (h > 0 && remM > 0) return `${h} Std. ${remM} Min.`;
+        if (h > 0) return `${h} Std.`;
+        return `${remM} Min.`;
+      }
+      if (l === 'ru') {
+        if (h > 0 && remM > 0) return `${h} ч ${remM} мин`;
+        if (h > 0) return `${h} ч`;
+        return `${remM} мин`;
+      }
+      if (l === 'id') {
+        if (h > 0 && remM > 0) return `${h} jam ${remM} mnt`;
+        if (h > 0) return `${h} jam`;
+        return `${remM} mnt`;
+      }
+      if (l === 'ms') {
+        if (h > 0 && remM > 0) return `${h} jam ${remM} min`;
+        if (h > 0) return `${h} jam`;
+        return `${remM} min`;
+      }
+      if (l === 'es') {
+        if (h > 0 && remM > 0) return `${h}h ${remM}min`;
+        if (h > 0) return `${h}h`;
+        return `${remM}min`;
+      }
+      if (h > 0 && remM > 0) return `${h}h ${remM}m`;
+      if (h > 0) return `${h}h`;
+      return `${remM}m`;
+    }
+
+    if (l === 'ar') {
+      if (h > 0 && remM > 0) return `${h} ${h === 1 ? 'ساعة' : (h === 2 ? 'ساعتان' : (h <= 10 ? 'ساعات' : 'ساعة'))} و ${remM} ${remM <= 10 ? 'دقائق' : 'دقيقة'}`;
+      if (h > 0) return `${h} ${h === 1 ? 'ساعة' : (h === 2 ? 'ساعتان' : (h <= 10 ? 'ساعات' : 'ساعة'))}`;
+      return `${remM} ${remM <= 10 ? 'دقائق' : 'دقيقة'}`;
+    }
+    if (l === 'ur') {
+      if (h > 0 && remM > 0) return `${h} گھنٹے ${remM} منٹ`;
+      if (h > 0) return `${h} گھنٹے`;
+      return `${remM} منٹ`;
+    }
+    if (l === 'tr') {
+      if (h > 0 && remM > 0) return `${h} saat ${remM} dakika`;
+      if (h > 0) return `${h} saat`;
+      return `${remM} dakika`;
+    }
+    if (l === 'fr') {
+      if (h > 0 && remM > 0) return `${h}h ${remM} min`;
+      if (h > 0) return `${h} ${h > 1 ? 'heures' : 'heure'}`;
+      return `${remM} min`;
+    }
+    if (l === 'de') {
+      if (h > 0 && remM > 0) return `${h} Std. ${remM} Min.`;
+      if (h > 0) return `${h} ${h > 1 ? 'Stunden' : 'Stunde'}`;
+      return `${remM} Minuten`;
+    }
+    if (l === 'es') {
+      if (h > 0 && remM > 0) return `${h}h ${remM} min`;
+      if (h > 0) return `${h} ${h > 1 ? 'horas' : 'hora'}`;
+      return `${remM} minutos`;
+    }
+    if (l === 'id') {
+      if (h > 0 && remM > 0) return `${h} jam ${remM} menit`;
+      if (h > 0) return `${h} jam`;
+      return `${remM} menit`;
+    }
+    if (l === 'ms') {
+      if (h > 0 && remM > 0) return `${h} jam ${remM} minit`;
+      if (h > 0) return `${h} jam`;
+      return `${remM} minit`;
+    }
+    if (l === 'ru') {
+      if (h > 0 && remM > 0) return `${h} ч ${remM} мин`;
+      if (h > 0) return `${h} ч`;
+      return `${remM} минут`;
+    }
+    if (h > 0 && remM > 0) return `${h}h ${remM}m`;
+    if (h > 0) return `${h} ${h === 1 ? 'Hour' : 'Hours'}`;
+    return `${remM} mins`;
+  }
+
   function renderSessionTimeline() {
     if (!sessionHoursInput || !timelineFlow) return;
     const hours = parseFloat(sessionHoursInput.value);
     const pMap = prayerNamesMap[currentActiveLang] || prayerNamesMap.en;
+    const lang = currentActiveLang || 'en';
+
     if (sessionHoursVal) {
-      sessionHoursVal.textContent = currentActiveLang === 'ar' ? `${hours} ساعات` : currentActiveLang === 'ur' ? `${hours} گھنٹے` : `${hours} Hours`;
+      sessionHoursVal.textContent = lang === 'ar'
+        ? `${hours} ساعات`
+        : lang === 'ur'
+        ? `${hours} گھنٹے`
+        : lang === 'tr'
+        ? `${hours} Saat`
+        : lang === 'fr'
+        ? `${hours} Heures`
+        : lang === 'de'
+        ? `${hours} Stunden`
+        : lang === 'es'
+        ? `${hours} Horas`
+        : `${hours} Hours`;
     }
     updateSliderBackground(hours);
     syncPresetPills(hours);
@@ -2203,24 +2319,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const end = new Date(now.getTime() + hours * 60 * 60 * 1000);
     const formatTime = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-    const startMsg = currentActiveLang === 'ar'
-      ? `بدء جلسة اللعب (متوافقة مع ${currentActiveSchedule?.name || 'مدينتك'})`
-      : currentActiveLang === 'ur'
-      ? `گیمنگ سیشن کا آغاز (${currentActiveSchedule?.name || 'آپ کے شہر'} کے مطابق)`
-      : `Gaming Session Starts (Synced for ${currentActiveSchedule?.name || 'Local City'})`;
+    // Localized badge labels
+    const playBadgeLabel = lang === 'ar' ? 'لعب' : lang === 'ur' ? 'کھیل' : lang === 'tr' ? 'Oyun' : lang === 'fr' ? 'Jeu' : lang === 'de' ? 'Spiel' : lang === 'es' ? 'Juego' : lang === 'id' ? 'Main' : lang === 'ms' ? 'Main' : lang === 'ru' ? 'Игра' : 'Play';
+    const breakBadgeLabel = lang === 'ar' ? 'استراحة' : lang === 'ur' ? 'وقفہ' : lang === 'tr' ? 'Mola' : lang === 'fr' ? 'Pause' : lang === 'de' ? 'Pause' : lang === 'es' ? 'Pausa' : lang === 'id' ? 'Istirahat' : lang === 'ms' ? 'Rehat' : lang === 'ru' ? 'Перерыв' : 'Break';
+    const totalBadgeLabel = lang === 'ar' ? 'إجمالي' : lang === 'ur' ? 'کل' : lang === 'tr' ? 'Toplam' : lang === 'fr' ? 'Total' : lang === 'de' ? 'Gesamt' : lang === 'es' ? 'Total' : lang === 'id' ? 'Total' : lang === 'ms' ? 'Jumlah' : lang === 'ru' ? 'Всего' : 'Total';
 
-    let html = `
-      <div class="flow-step">
-        <span class="flow-time">${formatTime(now)}</span>
-        <span class="flow-desc">
-          <i class="fa-solid fa-gamepad text-emerald"></i>
-          <span>${startMsg}</span>
-        </span>
-      </div>
-    `;
+    const cityName = currentActiveSchedule?.name || (lang === 'ar' ? 'مدينتك' : lang === 'ur' ? 'آپ کا شہر' : 'Local City');
 
+    let allPrayers = [];
     if (currentActiveSchedule) {
-      const allPrayers = [];
       const prayerKeys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
       // Day 0
       prayerKeys.forEach(k => {
@@ -2232,73 +2339,235 @@ document.addEventListener('DOMContentLoaded', () => {
         const d = parseTimeStringToToday(currentActiveSchedule[k]);
         if (d) allPrayers.push({ key: k, name: pMap[k], date: new Date(d.getTime() + 24 * 60 * 60 * 1000) });
       });
+      // Day 2 (safeguard for long marathons)
+      prayerKeys.forEach(k => {
+        const d = parseTimeStringToToday(currentActiveSchedule[k]);
+        if (d) allPrayers.push({ key: k, name: pMap[k], date: new Date(d.getTime() + 48 * 60 * 60 * 1000) });
+      });
+    }
 
-      const prayersInSession = allPrayers.filter(p => p.date && p.date > now && p.date < end);
+    const prayersInSession = allPrayers
+      .filter(p => p.date && p.date.getTime() > now.getTime() && p.date.getTime() < end.getTime())
+      .sort((a, b) => a.date.getTime() - b.date.getTime());
 
-      if (prayersInSession.length > 0) {
-        prayersInSession.forEach(prayer => {
-          const resumeTime = new Date(prayer.date.getTime() + 15 * 60 * 1000);
-          const breakMsg = currentActiveLang === 'ar'
-            ? `استراحة صلاة ${prayer.name} (الأذان ${formatTime(prayer.date)} • 15د للوضوء والصلاة)`
-            : currentActiveLang === 'ur'
-            ? `${prayer.name} کے لیے وقفہ (اذان ${formatTime(prayer.date)} • 15 منٹ وضو اور نماز)`
-            : `${prayer.name} Prayer Break (Adhan at ${formatTime(prayer.date)} • 15m Wudu & Salah)`;
+    let html = '';
+    let totalGamingMins = 0;
+    let totalBreakMins = 0;
 
-          const resumeMsg = currentActiveLang === 'ar'
+    if (prayersInSession.length > 0) {
+      // 1. Initial Start Step
+      const firstPrayer = prayersInSession[0];
+      const firstSegMinutes = Math.max(0, Math.round((firstPrayer.date.getTime() - now.getTime()) / (60 * 1000)));
+      totalGamingMins += firstSegMinutes;
+      const firstShortDur = formatTimelineDuration(firstSegMinutes, lang, true);
+      const firstLongDur = formatTimelineDuration(firstSegMinutes, lang, false);
+
+      const startTitle = lang === 'ar'
+        ? `بدء جلسة اللعب (متوافقة مع ${cityName})`
+        : lang === 'ur'
+        ? `گیمنگ سیشن کا آغاز (${cityName} کے مطابق)`
+        : `Gaming Session Starts (Synced for ${cityName})`;
+
+      const startSub = lang === 'ar'
+        ? `فترة لعب مدتها ${firstLongDur} قبل صلاة ${firstPrayer.name}`
+        : lang === 'ur'
+        ? `${firstPrayer.name} سے پہلے ${firstLongDur} کا محفوظ گیمنگ وقفہ`
+        : lang === 'tr'
+        ? `${firstPrayer.name} vaktinden önce ${firstLongDur} güvenli oyun süresi`
+        : lang === 'fr'
+        ? `Fenêtre de jeu de ${firstLongDur} avant ${firstPrayer.name}`
+        : lang === 'de'
+        ? `${firstLongDur} Gaming-Fenster vor ${firstPrayer.name}`
+        : `${firstLongDur} gaming window before ${firstPrayer.name}`;
+
+      html += `
+        <div class="flow-step">
+          <span class="flow-time">${formatTime(now)}</span>
+          <div class="flow-body">
+            <div class="flow-header-line">
+              <span class="flow-desc">
+                <i class="fa-solid fa-gamepad text-emerald"></i>
+                <span class="flow-title">${startTitle}</span>
+              </span>
+              <span class="flow-duration-badge flow-badge-play">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span>${firstShortDur} ${playBadgeLabel}</span>
+              </span>
+            </div>
+            <div class="flow-detail-text">${startSub}</div>
+          </div>
+        </div>
+      `;
+
+      // 2. Prayer Breaks & Subsequent Gaming Resumptions
+      for (let i = 0; i < prayersInSession.length; i++) {
+        const prayer = prayersInSession[i];
+        const prayerBreakMin = 15;
+        totalBreakMins += prayerBreakMin;
+        const resumeTime = new Date(prayer.date.getTime() + prayerBreakMin * 60 * 1000);
+        const breakShortDur = formatTimelineDuration(prayerBreakMin, lang, true);
+
+        const breakTitle = lang === 'ar'
+          ? `استراحة صلاة ${prayer.name} (الأذان ${formatTime(prayer.date)})`
+          : lang === 'ur'
+          ? `${prayer.name} کے لیے وقفہ (اذان ${formatTime(prayer.date)})`
+          : `${prayer.name} Prayer Break (Adhan at ${formatTime(prayer.date)})`;
+
+        const breakSub = lang === 'ar'
+          ? `15 دقيقة للوضوء وأداء الصلاة جماعة في وقتها`
+          : lang === 'ur'
+          ? `15 منٹ وضو اور باجماعت نماز کی بروقت ادائیگی`
+          : `15m Wudu & Salah • Reset focus and pray on time`;
+
+        html += `
+          <div class="flow-step prayer">
+            <span class="flow-time text-amber font-bold">${formatTime(prayer.date)}</span>
+            <div class="flow-body">
+              <div class="flow-header-line">
+                <span class="flow-desc text-amber">
+                  <i class="fa-solid fa-mosque text-amber"></i>
+                  <span class="flow-title">${breakTitle}</span>
+                </span>
+                <span class="flow-duration-badge flow-badge-prayer">
+                  <i class="fa-solid fa-mosque"></i>
+                  <span>${breakShortDur} ${breakBadgeLabel}</span>
+                </span>
+              </div>
+              <div class="flow-detail-text" style="color: rgba(245, 158, 11, 0.85);">${breakSub}</div>
+            </div>
+          </div>
+        `;
+
+        // Only show resume window if resumeTime is before end
+        if (resumeTime.getTime() < end.getTime()) {
+          const nextTarget = (i + 1 < prayersInSession.length) ? prayersInSession[i + 1].date : end;
+          const segMinutes = Math.max(0, Math.round((nextTarget.getTime() - resumeTime.getTime()) / (60 * 1000)));
+          totalGamingMins += segMinutes;
+          const segShortDur = formatTimelineDuration(segMinutes, lang, true);
+          const segLongDur = formatTimelineDuration(segMinutes, lang, false);
+
+          const resumeTitle = lang === 'ar'
             ? `استئناف اللعب (تمت صلاة ${prayer.name} في وقتها براحة بال)`
-            : currentActiveLang === 'ur'
+            : lang === 'ur'
             ? `دوبارہ کھیل شروع (${prayer.name} وقت پر ادا کی گئی)`
             : `Resume Gaming Window (${prayer.name} prayed on-time with zero guilt)`;
 
+          let resumeSub = '';
+          if (i + 1 < prayersInSession.length) {
+            const nextP = prayersInSession[i + 1];
+            resumeSub = lang === 'ar'
+              ? `فترة لعب آمنة مدتها ${segLongDur} حتى صلاة ${nextP.name}`
+              : lang === 'ur'
+              ? `${nextP.name} تک ${segLongDur} کا محفوظ گیمنگ وقت`
+              : `${segLongDur} safe gaming window until ${nextP.name}`;
+          } else {
+            resumeSub = lang === 'ar'
+              ? `فترة لعب ختامية مدتها ${segLongDur} حتى نهاية الجلسة`
+              : lang === 'ur'
+              ? `سیشن کے اختتام تک ${segLongDur} کا آخری گیمنگ مرحلہ`
+              : `${segLongDur} final gaming stretch until session concludes`;
+          }
+
           html += `
-            <div class="flow-step prayer">
-              <span class="flow-time text-amber font-bold">${formatTime(prayer.date)}</span>
-              <span class="flow-desc text-amber">
-                <i class="fa-solid fa-mosque text-amber"></i>
-                <span>${breakMsg}</span>
-              </span>
-            </div>
             <div class="flow-step">
               <span class="flow-time">${formatTime(resumeTime)}</span>
-              <span class="flow-desc">
-                <i class="fa-solid fa-play text-cyan"></i>
-                <span>${resumeMsg}</span>
-              </span>
+              <div class="flow-body">
+                <div class="flow-header-line">
+                  <span class="flow-desc">
+                    <i class="fa-solid fa-play text-cyan"></i>
+                    <span class="flow-title">${resumeTitle}</span>
+                  </span>
+                  <span class="flow-duration-badge flow-badge-play">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <span>${segShortDur} ${playBadgeLabel}</span>
+                  </span>
+                </div>
+                <div class="flow-detail-text">${resumeSub}</div>
+              </div>
             </div>
           `;
-        });
-      } else {
-        const noAdhanMsg = currentActiveLang === 'ar'
-          ? `فترة لعب متواصلة دون تداخل مع أي صلاة`
-          : currentActiveLang === 'ur'
-          ? `بغیر کسی رکاوٹ کے گیمنگ کا وقت`
-          : `Uninterrupted Queue Window (No Adhans cross this session)`;
-
-        html += `
-          <div class="flow-step">
-            <span class="flow-time text-emerald font-bold">${formatTime(new Date(now.getTime() + (hours / 2) * 3600000))}</span>
-            <span class="flow-desc text-emerald">
-              <i class="fa-solid fa-circle-check"></i>
-              <span>${noAdhanMsg}</span>
-            </span>
-          </div>
-        `;
+        }
       }
+    } else {
+      // No Adhans in session: 100% uninterrupted gaming
+      const fullMins = Math.round(hours * 60);
+      totalGamingMins = fullMins;
+      const fullShortDur = formatTimelineDuration(fullMins, lang, true);
+      const fullLongDur = formatTimelineDuration(fullMins, lang, false);
+
+      const startTitle = lang === 'ar'
+        ? `بدء جلسة اللعب (متوافقة مع ${cityName})`
+        : lang === 'ur'
+        ? `گیمنگ سیشن کا آغاز (${cityName} کے مطابق)`
+        : `Gaming Session Starts (Synced for ${cityName})`;
+
+      const startSub = lang === 'ar'
+        ? `جلسة لعب متواصلة لمدة ${fullLongDur} دون أي تداخل مع مواقيت الصلاة`
+        : lang === 'ur'
+        ? `${fullLongDur} بغیر کسی رکاوٹ کے گیمنگ کا وقت`
+        : `Uninterrupted Queue Window (${fullLongDur} safe playtime with no Adhans)`;
+
+      html += `
+        <div class="flow-step">
+          <span class="flow-time">${formatTime(now)}</span>
+          <div class="flow-body">
+            <div class="flow-header-line">
+              <span class="flow-desc">
+                <i class="fa-solid fa-gamepad text-emerald"></i>
+                <span class="flow-title">${startTitle}</span>
+              </span>
+              <span class="flow-duration-badge flow-badge-play">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>${fullShortDur} ${playBadgeLabel}</span>
+              </span>
+            </div>
+            <div class="flow-detail-text">${startSub}</div>
+          </div>
+        </div>
+      `;
     }
 
-    const endMsg = currentActiveLang === 'ar'
+    // 3. Final Session Concludes Step
+    const totalPlayStr = formatTimelineDuration(totalGamingMins, lang, false);
+    const totalBreakStr = formatTimelineDuration(totalBreakMins, lang, false);
+    const prayerCount = prayersInSession.length;
+
+    const endTitle = lang === 'ar'
       ? `نهاية الجلسة (${hours} ساعات مع صلوات مكتملة في وقتها)`
-      : currentActiveLang === 'ur'
+      : lang === 'ur'
       ? `سیشن کا اختتام (${hours} گھنٹے تمام نمازوں کی بروقت ادائیگی کے ساتھ)`
       : `Session Concludes (${hours} Hours planned with all prayers on time)`;
 
+    const endSub = prayerCount > 0
+      ? (lang === 'ar'
+          ? `${totalPlayStr} لعب فعلي • ${totalBreakStr} استراحات للصلاة (${prayerCount} ${prayerCount === 1 ? 'صلاة' : (prayerCount === 2 ? 'صلاتان' : 'صلوات')})`
+          : lang === 'ur'
+          ? `${totalPlayStr} گیمنگ • ${totalBreakStr} نماز کے وقفے (${prayerCount} نمازیں)`
+          : `${totalPlayStr} total gaming • ${totalBreakStr} Salah breaks (${prayerCount} ${prayerCount === 1 ? 'prayer' : 'prayers'})`)
+      : (lang === 'ar'
+          ? `${totalPlayStr} لعب متواصل • صفر تأخير للصلوات`
+          : lang === 'ur'
+          ? `${totalPlayStr} بغیر رکاوٹ کھیل • نماز کا صفر حرج`
+          : `${totalPlayStr} uninterrupted gaming • Zero prayer disruptions`);
+
+    const endShortDur = formatTimelineDuration(hours * 60, lang, true);
+
     html += `
-      <div class="flow-step" style="border-inline-start-color: var(--cyan-400);">
+      <div class="flow-step concludes">
         <span class="flow-time text-cyan font-bold">${formatTime(end)}</span>
-        <span class="flow-desc text-cyan">
-          <i class="fa-solid fa-flag-checkered text-cyan"></i>
-          <span>${endMsg}</span>
-        </span>
+        <div class="flow-body">
+          <div class="flow-header-line">
+            <span class="flow-desc text-cyan">
+              <i class="fa-solid fa-flag-checkered text-cyan"></i>
+              <span class="flow-title">${endTitle}</span>
+            </span>
+            <span class="flow-duration-badge flow-badge-conclude">
+              <i class="fa-solid fa-flag-checkered"></i>
+              <span>${endShortDur} ${totalBadgeLabel}</span>
+            </span>
+          </div>
+          <div class="flow-detail-text" style="color: rgba(6, 182, 212, 0.85);">${endSub}</div>
+        </div>
       </div>
     `;
 

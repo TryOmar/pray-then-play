@@ -2410,15 +2410,13 @@ h1, h2, h3, h4, .brand-text {
 
 .flow-step {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  align-items: flex-start;
+  gap: 16px;
   background: rgba(7, 11, 20, 0.65);
-  padding: 14px 20px;
+  padding: 14px 18px;
   border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
   border-left: 4px solid var(--emerald-500);
-  border-top: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
   transition: all 0.25s var(--ease);
 }
 
@@ -2436,34 +2434,104 @@ h1, h2, h3, h4, .brand-text {
   border-bottom-color: rgba(245, 158, 11, 0.2);
 }
 
+.flow-step.concludes {
+  border-left-color: var(--cyan-400);
+  background: rgba(6, 182, 212, 0.06);
+  border-top-color: rgba(6, 182, 212, 0.2);
+  border-right-color: rgba(6, 182, 212, 0.2);
+  border-bottom-color: rgba(6, 182, 212, 0.2);
+}
+
 .flow-time {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--text-main);
-  min-width: 85px;
-  padding: 5px 12px;
+  min-width: 82px;
+  padding: 5px 10px;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 6px;
   border: 1px solid var(--border-color);
   text-align: center;
   flex-shrink: 0;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  margin-top: 1px;
+}
+
+.flow-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.flow-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .flow-desc {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text-main);
   line-height: 1.4;
+  min-width: 0;
 }
 
 .flow-desc i {
-  font-size: 16px;
+  font-size: 15px;
   flex-shrink: 0;
+}
+
+.flow-title {
+  word-break: break-word;
+}
+
+.flow-detail-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding-left: 25px;
+  line-height: 1.4;
+}
+
+.flow-duration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  padding: 3px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.flow-badge-play {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.flow-badge-prayer {
+  background: rgba(245, 158, 11, 0.14);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.flow-badge-conclude {
+  background: rgba(6, 182, 212, 0.14);
+  color: #38BDF8;
+  border: 1px solid rgba(6, 182, 212, 0.35);
 }
 
 /* Downloads Section */
@@ -3311,17 +3379,36 @@ h1, h2, h3, h4, .brand-text {
   }
 
   .flow-step {
-    padding: 8px 10px;
-    gap: 6px;
+    padding: 10px 12px;
+    gap: 10px;
+    align-items: flex-start;
   }
 
   .flow-time {
-    min-width: 50px;
+    min-width: 68px;
     font-size: 11px;
+    padding: 4px 6px;
   }
 
   .flow-desc {
-    font-size: 11.5px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .flow-header-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .flow-detail-text {
+    padding-left: 0;
+    font-size: 11px;
+  }
+
+  .flow-duration-badge {
+    font-size: 10px;
+    padding: 2px 8px;
   }
 
   .ayah-banner {
@@ -3796,6 +3883,22 @@ html[dir="rtl"] .flow-step:hover {
 html[dir="rtl"] .flow-step.prayer {
   border-right-color: var(--amber-400);
   border-left-color: rgba(245, 158, 11, 0.2);
+}
+
+html[dir="rtl"] .flow-step.concludes {
+  border-right-color: var(--cyan-400);
+  border-left-color: rgba(6, 182, 212, 0.2);
+}
+
+html[dir="rtl"] .flow-detail-text {
+  padding-left: 0;
+  padding-right: 25px;
+}
+
+@media (max-width: 640px) {
+  html[dir="rtl"] .flow-detail-text {
+    padding-right: 0;
+  }
 }
 
 html[dir="rtl"] .flow-header {
