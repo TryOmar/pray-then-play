@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+build/
+**/build/
+.output/
+**/.output/
+coverage/
+**/coverage/
+
+# Flutter / Dart
+.dart_tool/
+**/.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/.flutter-plugins-dependencies
+.widget_preview/
+**/doc/api/
+
+# IDE & OS
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.swp
+
+# Environment, secrets & signing keys
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.jks
+*.jks.old
+*.keystore
+*.key
+*.p12
+**/android/key.properties
+**/android/local.properties
+google-services.json
+GoogleService-Info.plist
+
+# Private tester lists & backups
+*tester*
+*testers*
+*.csv
+*.bak
+*.zip
+!marketing/**/*.zip
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Marketing raw video exports (host large binaries externally or use Git LFS)
+marketing/raw/
+*.mov
+*.mkv
+*.avi
+*.prproj
+*.aep
+*.drp

@@ -1,6 +1,6 @@
 {
   "name": "pray-then-play-discord",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Modular Discord Server Architect & Community Engine for Pray Then Play",
   "main": "src/index.js",
   "type": "module",

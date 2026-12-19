@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "name": "app",
+      "path": "app"
+    },
+    {
+      "name": "website",
+      "path": "website"
+    },
+    {
+      "name": "discord",
+      "path": "discord"
+    },
+    {
+      "name": "marketing",
+      "path": "marketing"
+    }
+  ],
+  "settings": {
+    "workbench.colorCustomizations": {
+      "activityBar.background": "#0B1020",
+      "activityBar.foreground": "#10B981",
+      "titleBar.activeBackground": "#0B1020",
+      "titleBar.activeForeground": "#E2E8F0"
+    }
+  }
+}
