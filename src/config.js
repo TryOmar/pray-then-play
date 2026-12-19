@@ -1,4 +1,4 @@
-﻿import dotenv from 'dotenv';
+import dotenv from 'dotenv';
 dotenv.config();
 
 export const config = {
@@ -99,11 +99,13 @@ export const config = {
     },
 
     // 2. App Platform Roles (Self-Assignable)
+    { name: '─── PLATFORMS ───', color: '#2B2D31', hoist: false, isDivider: true, key: 'div_platforms' },
     { name: 'Windows User', color: '#38BDF8', hoist: false, key: 'role_windows' },
     { name: 'Android User', color: '#4ADE80', hoist: false, key: 'role_android' },
     { name: 'Web User', color: '#FBBF24', hoist: false, key: 'role_web' },
 
     // 3. Game Squads (Self-Assignable)
+    { name: '─── GAMES ───', color: '#2B2D31', hoist: false, isDivider: true, key: 'div_games' },
     { name: 'Valorant', color: '#FD5E53', hoist: false, key: 'role_val' },
     { name: 'League of Legends', color: '#C89B3C', hoist: false, key: 'role_league' },
     { name: 'Counter-Strike 2', color: '#F472B6', hoist: false, key: 'role_cs2' },
@@ -115,6 +117,7 @@ export const config = {
     { name: 'Chess', color: '#E9C46A', hoist: false, key: 'role_chess' },
 
     // 4. Languages & Regions (Self-Assignable)
+    { name: '─── LANGUAGES ───', color: '#2B2D31', hoist: false, isDivider: true, key: 'div_languages' },
     { name: 'Arabic', color: '#10B981', hoist: false, key: 'role_lang_ar' },
     { name: 'English', color: '#06B6D4', hoist: false, key: 'role_lang_en' },
     { name: 'French', color: '#3B82F6', hoist: false, key: 'role_lang_fr' },
@@ -125,6 +128,7 @@ export const config = {
     { name: 'Indonesian', color: '#F43F5E', hoist: false, key: 'role_lang_id' },
 
     // 5. Notifications (Self-Assignable)
+    { name: '─── NOTIFICATIONS ───', color: '#2B2D31', hoist: false, isDivider: true, key: 'div_notify' },
     { name: 'App Releases & Updates', color: '#10B981', hoist: false, key: 'role_notify_releases' },
     { name: 'Announcements', color: '#F59E0B', hoist: false, key: 'role_notify_announcements' },
     { name: 'Community Events', color: '#8B5CF6', hoist: false, key: 'role_notify_events' },
