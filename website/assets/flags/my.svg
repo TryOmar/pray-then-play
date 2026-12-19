@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="100%" height="100%">
+  <!-- 14 Stripes -->
+  <path fill="#cc0000" d="M0 0h640v480H0z"/>
+  <path stroke="#fff" stroke-width="34.3" d="M0 51.4h640M0 120h640M0 188.6h640M0 257.1h640M0 325.7h640M0 394.3h640M0 462.9h640"/>
+  <!-- Canton -->
+  <path fill="#000066" d="M0 0h320v274H0z"/>
+  <!-- Crescent -->
+  <circle cx="140" cy="137" r="75" fill="#ffcc00"/>
+  <circle cx="160" cy="137" r="65" fill="#000066"/>
+  <!-- 14-point star -->
+  <circle cx="210" cy="137" r="45" fill="#ffcc00"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="100%" height="100%">
+  <path fill="#aa151b" d="M0 0h640v120H0zM0 360h640v120H0z"/>
+  <path fill="#f1bf00" d="M0 120h640v240H0z"/>
+  <!-- Simplified Shield -->
+  <circle cx="180" cy="240" r="45" fill="#aa151b" opacity="0.85"/>
+  <circle cx="180" cy="240" r="32" fill="#f1bf00"/>
+</svg>

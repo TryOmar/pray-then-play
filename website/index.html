@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pray Then Play — Gaming Salah Companion</title>
+  <meta name="description" content="Never miss Salah for a match again. The ultimate gaming companion with live queue safety calculations, 24H Salah timelines, 11 themes, 10 languages, and native Windows/Android support." />
+  <meta name="keywords" content="gaming, salah, prayer times, muslim gamers, queue check, valorant prayer, league of legends prayer, counter strike, adhan alert, windows gaming companion, android salah widget" />
+  <meta name="author" content="Pray Then Play Team" />
+  <link rel="canonical" href="https://praythenplay.com/" />
+
+  <!-- OpenGraph / Facebook / Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://praythenplay.com/" />
+  <meta property="og:site_name" content="Pray Then Play" />
+  <meta property="og:title" content="Pray Then Play — Gaming Salah Companion" />
+  <meta property="og:description" content="Salah first. Gaming second. Stay on time, play with peace of mind. Smart queue risk calculator and companion app for competitive gamers." />
+  <meta property="og:image" content="assets/images/og-banner.png" />
+  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/TryOmar/pray-then-play/main/shared-brand-assets/banners/banner_github_hero.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:alt" content="Pray Then Play — Gaming Salah Companion Banner" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://praythenplay.com/" />
+  <meta name="twitter:title" content="Pray Then Play — Gaming Salah Companion" />
+  <meta name="twitter:description" content="Salah first. Gaming second. Stay on time, play with peace of mind. Smart queue risk calculator and companion app for competitive gamers." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/TryOmar/pray-then-play/main/shared-brand-assets/banners/banner_github_hero.png" />
+  <meta name="twitter:image:alt" content="Pray Then Play — Gaming Salah Companion" />
+
+  <!-- Mobile Theme & Web App -->
+  <meta name="theme-color" content="#070B14" />
+  <meta name="msapplication-TileColor" content="#070B14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pray Then Play" />
+
+  <!-- JSON-LD Structured Data Schema for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pray Then Play",
+    "operatingSystem": "Windows 10, Windows 11, Android 8.0+, Web",
+    "applicationCategory": "UtilitiesApplication, GameApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    },
+    "description": "Smart queue risk evaluator and Salah companion for competitive gamers. Calculate real-time match safety against prayer times with 11 themes and 10 world languages.",
+    "softwareVersion": "2.0.1",
+    "license": "https://opensource.org/licenses/MIT",
+    "image": "https://raw.githubusercontent.com/TryOmar/pray-then-play/main/shared-brand-assets/banners/banner_github_hero.png"
+  }
+  </script>
+
+  <!-- Fonts & Icons: High-Legibility Arabic, Latin, and Monospace Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="icon" type="image/png" href="assets/images/app_icon.png" />
+</head>
+<body>
+  <!-- Ambient Backdrops -->
+  <div class="ambient-glow glow-emerald"></div>
+  <div class="ambient-glow glow-cyan"></div>
+  <div class="ambient-glow glow-amber"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-brand" aria-label="Pray Then Play Home">
+        <img src="assets/images/logo_icon.png" alt="Pray Then Play" class="brand-icon" />
+        <span class="brand-text" dir="ltr"><bdi>Pray</bdi> <bdi class="text-emerald">Then</bdi> <bdi>Play</bdi></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#activities" class="nav-link" data-i18n="nav.game_check">Game Check</a></li>
+        <li><a href="#planner" class="nav-link" data-i18n="nav.planner">Planner</a></li>
+        <li><a href="#downloads" class="nav-link" data-i18n="nav.downloads">Downloads</a></li>
+        <li><a href="#discord" class="nav-link" data-i18n="nav.discord">Discord</a></li>
+        <li><a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Luxury Language Dropdown Switcher -->
+        <div class="lang-dropdown-wrapper" id="navLangDropdownWrap">
+          <button class="btn btn-glass btn-sm lang-dropdown-btn" id="navLangBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select Language">
+            <img src="assets/flags/gb.svg" alt="Flag" class="lang-current-flag" id="currentLangFlag" />
+            <span class="lang-current-label" id="currentLangLabel">English</span>
+            <i class="fa-solid fa-chevron-down lang-dropdown-arrow" id="currentLangArrow"></i>
+          </button>
+          <div class="lang-dropdown-menu glass-panel" id="navLangMenu">
+            <button class="lang-menu-item active" data-lang="en">
+              <img src="assets/flags/gb.svg" alt="English" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">English</span>
+                <span class="lang-item-en">Global</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="ar">
+              <img src="assets/flags/sa.svg" alt="Arabic" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native font-arabic">العربية</span>
+                <span class="lang-item-en">Arabic</span>
+              </div>
+              <span class="badge-rtl-pill">RTL</span>
+            </button>
+            <button class="lang-menu-item" data-lang="ur">
+              <img src="assets/flags/pk.svg" alt="Urdu" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native font-arabic">اردو</span>
+                <span class="lang-item-en">Urdu</span>
+              </div>
+              <span class="badge-rtl-pill">RTL</span>
+            </button>
+            <button class="lang-menu-item" data-lang="tr">
+              <img src="assets/flags/tr.svg" alt="Turkish" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Türkçe</span>
+                <span class="lang-item-en">Turkish</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="fr">
+              <img src="assets/flags/fr.svg" alt="French" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Français</span>
+                <span class="lang-item-en">French</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="de">
+              <img src="assets/flags/de.svg" alt="German" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Deutsch</span>
+                <span class="lang-item-en">German</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="es">
+              <img src="assets/flags/es.svg" alt="Spanish" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Español</span>
+                <span class="lang-item-en">Spanish</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="id">
+              <img src="assets/flags/id.svg" alt="Indonesian" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Bahasa Indonesia</span>
+                <span class="lang-item-en">Indonesian</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="ms">
+              <img src="assets/flags/my.svg" alt="Malay" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Bahasa Melayu</span>
+                <span class="lang-item-en">Malay</span>
+              </div>
+            </button>
+            <button class="lang-menu-item" data-lang="ru">
+              <img src="assets/flags/ru.svg" alt="Russian" class="lang-item-flag" />
+              <div class="lang-item-names">
+                <span class="lang-item-native">Русский</span>
+                <span class="lang-item-en">Russian</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <a href="#downloads" class="btn btn-emerald btn-sm">
+          <i class="fa-solid fa-play"></i> <span data-i18n="nav.try_free">Try Free</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars" id="toggleIcon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <!-- Mobile Language Selector Section -->
+    <div class="mobile-lang-section">
+      <div class="mobile-lang-title"><i class="fa-solid fa-language text-emerald"></i> <span data-i18n="nav.select_language">Language / اللغة</span></div>
+      <div class="mobile-lang-grid" id="mobileLangGrid">
+        <button class="mob-lang-btn active" data-lang="en"><img src="assets/flags/gb.svg" alt="EN" /> EN</button>
+        <button class="mob-lang-btn" data-lang="ar"><img src="assets/flags/sa.svg" alt="AR" /> عربي</button>
+        <button class="mob-lang-btn" data-lang="ur"><img src="assets/flags/pk.svg" alt="UR" /> اردو</button>
+        <button class="mob-lang-btn" data-lang="tr"><img src="assets/flags/tr.svg" alt="TR" /> TR</button>
+        <button class="mob-lang-btn" data-lang="fr"><img src="assets/flags/fr.svg" alt="FR" /> FR</button>
+        <button class="mob-lang-btn" data-lang="de"><img src="assets/flags/de.svg" alt="DE" /> DE</button>
+        <button class="mob-lang-btn" data-lang="es"><img src="assets/flags/es.svg" alt="ES" /> ES</button>
+        <button class="mob-lang-btn" data-lang="id"><img src="assets/flags/id.svg" alt="ID" /> ID</button>
+        <button class="mob-lang-btn" data-lang="ms"><img src="assets/flags/my.svg" alt="MS" /> MS</button>
+        <button class="mob-lang-btn" data-lang="ru"><img src="assets/flags/ru.svg" alt="RU" /> RU</button>
+      </div>
+    </div>
+
+    <a href="#activities" class="nav-link mobile-link" data-i18n="nav.game_check">Game Check</a>
+    <a href="#planner" class="nav-link mobile-link" data-i18n="nav.planner">Session Planner</a>
+    <a href="#downloads" class="nav-link mobile-link" data-i18n="nav.downloads">Downloads</a>
+    <a href="#discord" class="nav-link mobile-link" data-i18n="nav.discord">Discord Community</a>
+    <a href="#faq" class="nav-link mobile-link" data-i18n="nav.faq">FAQ</a>
+    
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+      <a href="https://play.google.com/store/apps/details?id=com.praythenplay.app" target="_blank" rel="noopener" class="btn btn-emerald btn-block">
+        <i class="fa-brands fa-google-play"></i> <span data-i18n="downloads.android_btn">Get on Google Play</span>
+      </a>
+      <a href="downloads/PrayThenPlay-Setup-v2.0.1-x64.exe" class="btn btn-glass btn-block" download>
+        <i class="fa-brands fa-windows"></i> <span data-i18n="downloads.win_btn">Windows Setup (15.1 MB)</span>
+      </a>
+      <a href="app/" class="btn btn-amber btn-block web-app-launch-btn">
+        <i class="fa-solid fa-rocket"></i> <span data-i18n="downloads.web_btn">Launch Web Simulator</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text" data-i18n="hero.badge">Free & Open Source • Android, Windows & Web</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero.title_p1">Never miss a prayer</span> <br />
+          <span class="gradient-text" data-i18n="hero.title_p2">while gaming.</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Know instantly if you have time for one more match before the Adhan. Smart queue safety checks, zero lag, and 100% offline privacy.
+        </p>
+
+        <div class="hero-cta-group">
+          <!-- 1. Google Play Store (Official) -->
+          <a href="https://play.google.com/store/apps/details?id=com.praythenplay.app" target="_blank" rel="noopener" class="hero-cta-btn" id="heroPrimaryDownload">
+            <i class="fa-brands fa-google-play text-emerald"></i>
+            <div class="btn-text-group">
+              <span class="btn-sub" data-i18n="hero.btn_apk_sub">Google Play Store • Official App</span>
+              <span class="btn-main" data-i18n="hero.btn_apk_main">Get on Google Play</span>
+            </div>
+          </a>
+
+          <!-- 2. Windows Desktop -->
+          <a href="downloads/PrayThenPlay-Setup-v2.0.1-x64.exe" class="hero-cta-btn" download>
+            <i class="fa-brands fa-windows text-cyan"></i>
+            <div class="btn-text-group">
+              <span class="btn-sub" data-i18n="hero.btn_win_sub">Windows 10 / 11 (v2.0.1)</span>
+              <span class="btn-main" data-i18n="hero.btn_win_main">Download Windows (15.1 MB)</span>
+            </div>
+          </a>
+
+          <!-- 3. Web Simulator -->
+          <a href="app/" class="hero-cta-btn web-app-launch-btn">
+            <i class="fa-solid fa-rocket text-amber"></i>
+            <div class="btn-text-group">
+              <span class="btn-sub" data-i18n="hero.btn_web_sub">Instant Preview • 0 MB</span>
+              <span class="btn-main" data-i18n="hero.btn_web_main">Test Web Simulator</span>
+            </div>
+          </a>
+
+          <!-- 4. GitHub Codebase -->
+          <a href="https://github.com/TryOmar/pray-then-play" target="_blank" rel="noopener" class="hero-cta-btn">
+            <i class="fa-brands fa-github text-white"></i>
+            <div class="btn-text-group">
+              <span class="btn-sub" data-i18n="hero.btn_gh_sub">MIT Licensed • 100% Free</span>
+              <span class="btn-main" data-i18n="hero.btn_gh_main">GitHub Repository</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <i class="fa-solid fa-microchip text-emerald"></i>
+            <span data-i18n="hero.stat_cpu">0.0% CPU Impact</span>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-memory text-cyan"></i>
+            <span data-i18n="hero.stat_ram">&lt; 45 MB RAM</span>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-shield-halved text-amber"></i>
+            <span data-i18n="hero.stat_offline">100% Offline & Private</span>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-gamepad text-purple"></i>
+            <span data-i18n="hero.stat_themes">20+ Games Supported</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual HUD Widget -->
+      <div class="hero-visual">
+        <div class="hud-card glass-panel">
+          <div class="hud-header">
+            <div class="hud-status-badge status-safe" id="heroRiskBadge">
+              <i class="fa-solid fa-circle-check"></i>
+              <span id="heroRiskText" data-i18n="verdict.safe_caps">SAFE TO PLAY</span>
+            </div>
+            <div class="hud-location-badge" id="heroLocationBadge" title="Active Calculation City">
+              <i class="fa-solid fa-location-dot text-emerald"></i>
+              <span id="heroLocationText">Cairo, Egypt</span>
+            </div>
+            <div class="hud-clock" id="liveClock">--:--:--</div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <span class="prayer-label" data-i18n="hero.hud_next_prayer_label">NEXT PRAYER</span>
+            <h3 class="prayer-name" id="heroNextPrayer">Dhuhr in 2h 28m</h3>
+            <p class="prayer-time" id="heroPrayerTime">Adhan at 12:59 PM • Window ends 4:36 PM</p>
+          </div>
+
+          <div class="hud-progress-section">
+            <div class="hud-progress-meta">
+              <span class="hud-progress-label">TIME TO ADHAN</span>
+              <span class="hud-progress-pct" id="heroTimelinePct">65%</span>
+            </div>
+            <div class="hud-progress-track">
+              <div class="hud-progress-bar" id="heroTimelineFill" style="width: 65%;"></div>
+            </div>
+            <div class="hud-milestones-row">
+              <span id="heroTimelinePrev">Dhuhr (12:59 PM)</span>
+              <span class="hud-milestone-next" id="heroTimelineNext">Asr (4:36 PM)</span>
+              <span id="heroTimelineAfter">Maghrib (7:28 PM)</span>
+            </div>
+          </div>
+
+          <div class="hud-footer">
+            <div class="hud-game-active">
+              <img src="assets/icons/valorant.svg" alt="Valorant" class="game-icon-sm" id="heroActiveGameIcon" />
+              <div>
+                <span class="game-title" id="heroActiveGameTitle">Valorant (Competitive)</span>
+                <span class="game-duration" id="heroActiveGameDuration">40m avg + 10m buffer</span>
+              </div>
+            </div>
+            <div class="hud-verdict text-emerald" id="heroVerdict">
+              <i class="fa-solid fa-circle-play" id="heroVerdictIcon"></i> <span id="heroVerdictText" data-i18n="verdict.good_one_match">Good for 1 match</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Queue Check & Safe Activities Section -->
+  <section id="activities" class="section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="activities.tag">LIVE GAMING COMPANION</span>
+        <h2 class="section-title" data-i18n="activities.title">Queue Check & Safe Activities</h2>
+        <p class="section-subtitle" data-i18n="activities.subtitle">Pick any game below. We evaluate all game modes in real time against your live prayer countdown to show what you can safely play right now.</p>
+      </div>
+
+      <div class="activities-box glass-panel">
+        <!-- 24-Hour Prayer & Gaming Timeline (From the Native Application) -->
+        <div class="prayer-gaming-timeline-card">
+          <div class="pgt-header">
+            <div class="pgt-title-group">
+              <div class="pgt-icon-box">
+                <i class="fa-solid fa-timeline text-emerald"></i>
+              </div>
+              <div>
+                <h4 class="pgt-title" data-i18n="activities.timeline_title">24H PRAYER & GAMING TIMELINE</h4>
+                <p class="pgt-sub" data-i18n="activities.timeline_sub">Live astronomical Salah schedule & safe gaming windows</p>
+              </div>
+            </div>
+            <!-- City Selector & Countdown -->
+            <div class="pgt-actions-wrap">
+              <div class="bento-location-controls">
+                <select id="cityPresetSelect" class="city-preset-select" aria-label="Select City Preset">
+                  <optgroup label="Egypt & North Africa">
+                    <option value="cairo" style="background: #0B1120;" selected>Cairo, Egypt</option>
+                    <option value="alexandria" style="background: #0B1120;">Alexandria, Egypt</option>
+                    <option value="casablanca" style="background: #0B1120;">Casablanca, Morocco</option>
+                    <option value="algiers" style="background: #0B1120;">Algiers, Algeria</option>
+                    <option value="tunis" style="background: #0B1120;">Tunis, Tunisia</option>
+                    <option value="tripoli" style="background: #0B1120;">Tripoli, Libya</option>
+                  </optgroup>
+                  <optgroup label="Saudi Arabia & Gulf">
+                    <option value="makkah" style="background: #0B1120;">Makkah, Saudi Arabia</option>
+                    <option value="madinah" style="background: #0B1120;">Madinah, Saudi Arabia</option>
+                    <option value="riyadh" style="background: #0B1120;">Riyadh, Saudi Arabia</option>
+                    <option value="jeddah" style="background: #0B1120;">Jeddah, Saudi Arabia</option>
+                    <option value="dubai" style="background: #0B1120;">Dubai, UAE</option>
+                    <option value="abudhabi" style="background: #0B1120;">Abu Dhabi, UAE</option>
+                    <option value="doha" style="background: #0B1120;">Doha, Qatar</option>
+                    <option value="kuwait" style="background: #0B1120;">Kuwait City, Kuwait</option>
+                    <option value="manama" style="background: #0B1120;">Manama, Bahrain</option>
+                    <option value="muscat" style="background: #0B1120;">Muscat, Oman</option>
+                    <option value="amman" style="background: #0B1120;">Amman, Jordan</option>
+                    <option value="baghdad" style="background: #0B1120;">Baghdad, Iraq</option>
+                    <option value="beirut" style="background: #0B1120;">Beirut, Lebanon</option>
+                  </optgroup>
+                  <optgroup label="Turkey & Central Asia">
+                    <option value="istanbul" style="background: #0B1120;">Istanbul, Turkey</option>
+                    <option value="ankara" style="background: #0B1120;">Ankara, Turkey</option>
+                    <option value="izmir" style="background: #0B1120;">Izmir, Turkey</option>
+                    <option value="baku" style="background: #0B1120;">Baku, Azerbaijan</option>
+                    <option value="tashkent" style="background: #0B1120;">Tashkent, Uzbekistan</option>
+                  </optgroup>
+                  <optgroup label="Europe">
+                    <option value="london" style="background: #0B1120;">London, United Kingdom</option>
+                    <option value="manchester" style="background: #0B1120;">Manchester, United Kingdom</option>
+                    <option value="paris" style="background: #0B1120;">Paris, France</option>
+                    <option value="berlin" style="background: #0B1120;">Berlin, Germany</option>
+                    <option value="amsterdam" style="background: #0B1120;">Amsterdam, Netherlands</option>
+                    <option value="brussels" style="background: #0B1120;">Brussels, Belgium</option>
+                    <option value="sarajevo" style="background: #0B1120;">Sarajevo, Bosnia</option>
+                  </optgroup>
+                  <optgroup label="South Asia">
+                    <option value="karachi" style="background: #0B1120;">Karachi, Pakistan</option>
+                    <option value="lahore" style="background: #0B1120;">Lahore, Pakistan</option>
+                    <option value="islamabad" style="background: #0B1120;">Islamabad, Pakistan</option>
+                    <option value="dhaka" style="background: #0B1120;">Dhaka, Bangladesh</option>
+                    <option value="mumbai" style="background: #0B1120;">Mumbai, India</option>
+                    <option value="delhi" style="background: #0B1120;">New Delhi, India</option>
+                  </optgroup>
+                  <optgroup label="Southeast Asia">
+                    <option value="jakarta" style="background: #0B1120;">Jakarta, Indonesia</option>
+                    <option value="surabaya" style="background: #0B1120;">Surabaya, Indonesia</option>
+                    <option value="kualalumpur" style="background: #0B1120;">Kuala Lumpur, Malaysia</option>
+                    <option value="singapore" style="background: #0B1120;">Singapore</option>
+                  </optgroup>
+                  <optgroup label="North America & Australia">
+                    <option value="newyork" style="background: #0B1120;">New York, USA</option>
+                    <option value="losangeles" style="background: #0B1120;">Los Angeles, USA</option>
+                    <option value="chicago" style="background: #0B1120;">Chicago, USA</option>
+                    <option value="houston" style="background: #0B1120;">Houston, USA</option>
+                    <option value="toronto" style="background: #0B1120;">Toronto, Canada</option>
+                    <option value="sydney" style="background: #0B1120;">Sydney, Australia</option>
+                    <option value="melbourne" style="background: #0B1120;">Melbourne, Australia</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="pgt-countdown-pill" id="pgtCountdownPill">
+                <i class="fa-solid fa-clock text-amber"></i>
+                <span id="pgtCountdownText">Dhuhr in 2h 18m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24H Visual Timeline Canvas Track -->
+          <div class="pgt-canvas-wrap">
+            <div class="pgt-track-container" id="pgtTrackContainer">
+              <!-- Dynamic Colored Window Blocks -->
+              <div class="pgt-segments-layer" id="pgtSegmentsLayer"></div>
+
+              <!-- Prayer Markers (Fajr, Dhuhr, Asr, Maghrib, Isha) -->
+              <div class="pgt-prayers-layer" id="pgtPrayersLayer"></div>
+
+              <!-- Live NOW Laser Needle Indicator -->
+              <div class="pgt-now-needle" id="pgtNowNeedle" style="left: 45%;">
+                <div class="pgt-now-badge">
+                  <span class="pgt-badge-dot"></span>
+                  <span data-i18n="activities.now">NOW</span>
+                </div>
+                <div class="pgt-needle-line"></div>
+              </div>
+            </div>
+
+            <!-- 24H Axis Hour Labels -->
+            <div class="pgt-axis-labels">
+              <span>12 AM</span>
+              <span>3 AM</span>
+              <span>6 AM</span>
+              <span>9 AM</span>
+              <span>12 PM</span>
+              <span>3 PM</span>
+              <span>6 PM</span>
+              <span>9 PM</span>
+              <span>12 AM</span>
+            </div>
+
+            <!-- Micro Legend -->
+            <div class="pgt-legend-row">
+              <span class="pgt-legend-item"><span class="pgt-legend-dot dot-safe"></span> <span data-i18n="activities.legend_safe">Safe Gaming</span></span>
+              <span class="pgt-legend-item"><span class="pgt-legend-dot dot-buffer"></span> <span data-i18n="activities.legend_buffer">Wudu Buffer</span></span>
+              <span class="pgt-legend-item"><span class="pgt-legend-dot dot-prayer"></span> <span data-i18n="activities.legend_prayer">Prayer Break</span></span>
+            </div>
+          </div>
+
+          <!-- 5 Prayer Time Beacon Chips Row -->
+          <div class="pgt-prayer-chips-row" id="pgtPrayerChipsRow"></div>
+        </div>
+
+        <!-- Sleek Single-Row Horizontal Game Selector -->
+        <div class="game-selector-wrap">
+          <div class="game-selector-strip" id="gameButtons">
+            <button class="game-pill-btn active" data-id="valorant">
+              <img src="assets/icons/valorant.png" alt="Valorant" /> <span>Valorant</span>
+            </button>
+            <button class="game-pill-btn" data-id="cs2">
+              <img src="assets/icons/cs2.png" alt="CS2" /> <span>CS2</span>
+            </button>
+            <button class="game-pill-btn" data-id="league">
+              <img src="assets/icons/league.png" alt="League" /> <span>League</span>
+            </button>
+            <button class="game-pill-btn" data-id="dota">
+              <img src="assets/icons/dota.png" alt="Dota 2" /> <span>Dota 2</span>
+            </button>
+            <button class="game-pill-btn" data-id="fortnite">
+              <img src="assets/icons/fortnite.png" alt="Fortnite" /> <span>Fortnite</span>
+            </button>
+            <button class="game-pill-btn" data-id="apex">
+              <img src="assets/icons/apex.png" alt="Apex Legends" /> <span>Apex</span>
+            </button>
+            <button class="game-pill-btn" data-id="overwatch">
+              <img src="assets/icons/overwatch.png" alt="Overwatch 2" /> <span>Overwatch</span>
+            </button>
+            <button class="game-pill-btn" data-id="r6">
+              <img src="assets/icons/r6.png" alt="R6 Siege" /> <span>R6 Siege</span>
+            </button>
+            <button class="game-pill-btn" data-id="fc24">
+              <img src="assets/icons/fc24.png" alt="EA FC 25" /> <span>EA FC 25</span>
+            </button>
+            <button class="game-pill-btn" data-id="warzone">
+              <img src="assets/icons/warzone.png" alt="Warzone" /> <span>Warzone</span>
+            </button>
+            <button class="game-pill-btn" data-id="rocket">
+              <img src="assets/icons/rocket.png" alt="Rocket League" /> <span>Rocket League</span>
+            </button>
+            <button class="game-pill-btn" data-id="pubg">
+              <img src="assets/icons/pubg.png" alt="PUBG" /> <span>PUBG</span>
+            </button>
+            <button class="game-pill-btn" data-id="brawlstars">
+              <img src="assets/icons/brawlstars.png" alt="Brawl Stars" /> <span>Brawl Stars</span>
+            </button>
+            <button class="game-pill-btn" data-id="clash_royale">
+              <img src="assets/icons/clash_royale.png" alt="Clash Royale" /> <span>Clash Royale</span>
+            </button>
+            <button class="game-pill-btn" data-id="clash_of_clans">
+              <img src="assets/icons/clash_of_clans.png" alt="Clash of Clans" /> <span>Clash of Clans</span>
+            </button>
+            <button class="game-pill-btn" data-id="genshin">
+              <img src="assets/icons/genshin.png" alt="Genshin" /> <span>Genshin</span>
+            </button>
+            <button class="game-pill-btn" data-id="minecraft">
+              <img src="assets/icons/minecraft.png" alt="Minecraft" /> <span>Minecraft</span>
+            </button>
+            <button class="game-pill-btn" data-id="roblox">
+              <img src="assets/icons/roblox.png" alt="Roblox" /> <span>Roblox</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Game Header Bar -->
+        <div class="activity-live-banner">
+          <div class="alb-game-info">
+            <img id="selectedGameIcon" src="assets/icons/valorant.png" alt="Game" class="alb-icon" />
+            <div>
+              <h3 id="selectedGameTitle" class="alb-title">Valorant</h3>
+              <div class="alb-meta">
+                <span id="albLocationText"><i class="fa-solid fa-location-dot text-emerald"></i> Local City</span>
+                <span>&bull;</span>
+                <span id="albCountdownText" class="text-amber font-bold"><i class="fa-solid fa-clock text-amber"></i> Next Salah in 45m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="alb-buffer-wrap">
+            <span class="alb-buffer-label" data-i18n="activities.wudu_buffer">Wudu Buffer:</span>
+            <div class="buffer-pills" id="activityBufferPills">
+              <button class="buf-pill" data-val="5" data-i18n="activities.buf_quick">5m Quick</button>
+              <button class="buf-pill active" data-val="10" data-i18n="activities.buf_balanced">10m Balanced</button>
+              <button class="buf-pill" data-val="15" data-i18n="activities.buf_strict">15m Strict</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Game Modes Stacked Rows (Just Like Native App) -->
+        <div class="activity-modes-list" id="activityModesList">
+          <!-- Dynamically populated via JavaScript with full localization -->
+        </div>
+
+        <!-- Alternative Safe Activities Recommendation Box -->
+        <div class="alternative-activities-box" id="alternativeActivitiesBox">
+          <!-- Dynamically populated via JavaScript with full localization -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Gaming Session Planner Section -->
+  <section id="planner" class="section">
+    <div class="container max-w-4xl">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="planner.tag">SESSION STRATEGY</span>
+        <h2 class="section-title" data-i18n="planner.title">Interactive Session Timeline Planner</h2>
+        <p class="section-subtitle" data-i18n="planner.subtitle">Simulate multi-hour gaming sessions to map out safe gaming intervals with built-in Salah pauses and 15-minute resumption points.</p>
+      </div>
+
+      <div class="session-planner-box glass-panel">
+        <div class="session-slider-wrapper">
+          <div class="session-slider-header">
+            <div class="ssh-title-group">
+              <div class="ssh-icon-box">
+                <i class="fa-solid fa-hourglass-half text-emerald"></i>
+              </div>
+              <div>
+                <h4 class="ssh-title" data-i18n="planner.slider_title">Planned Gaming Session Length</h4>
+                <p class="ssh-sub" data-i18n="planner.slider_desc">Select your planned playtime to generate an on-time Salah roadmap</p>
+              </div>
+            </div>
+            <div class="session-hours-badge">
+              <i class="fa-solid fa-gamepad text-cyan"></i>
+              <span id="sessionHoursVal">2.5 Hours</span>
+            </div>
+          </div>
+
+          <!-- Quick Duration Presets -->
+          <div class="session-preset-pills" id="sessionPresetPills">
+            <span class="spp-label" data-i18n="planner.quick_set">Quick Set:</span>
+            <button type="button" class="spp-btn" data-hours="1">1.0h</button>
+            <button type="button" class="spp-btn" data-hours="2">2.0h</button>
+            <button type="button" class="spp-btn" data-hours="2.5">2.5h</button>
+            <button type="button" class="spp-btn active" data-hours="3.5">3.5h</button>
+            <button type="button" class="spp-btn" data-hours="5">5.0h</button>
+            <button type="button" class="spp-btn" data-hours="8">8.0h</button>
+            <button type="button" class="spp-btn" data-hours="12">12.0h</button>
+          </div>
+
+          <!-- Custom Glowing Range Slider (Up to 12 Hours) -->
+          <div class="slider-track-container">
+            <input type="range" id="sessionHoursInput" min="1" max="12" step="0.5" value="3.5" class="session-range-slider" aria-label="Session length slider" />
+            <div class="slider-ticks-row">
+              <span data-i18n="planner.tick_1">1h (Quick Warmup)</span>
+              <span data-i18n="planner.tick_2">3.5h (Standard Session)</span>
+              <span data-i18n="planner.tick_3">6h (Extended)</span>
+              <span data-i18n="planner.tick_4">12h (All-Day Marathon)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-flow" id="timelineFlow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Platform Downloads & Open Source Code Section -->
+  <section id="downloads" class="section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="downloads.tag">CROSS-PLATFORM & OPEN SOURCE</span>
+        <h2 class="section-title" data-i18n="downloads.title">Get Pray Then Play</h2>
+        <p class="section-subtitle" data-i18n="downloads.subtitle">Choose your platform, simulate instantly in your browser without downloads, or inspect the 100% open-source code.</p>
+      </div>
+
+      <div class="downloads-grid">
+        <!-- Android Mobile Card (Flagship Primary App) -->
+        <div class="download-card glass-panel popular-card">
+          <div class="popular-badge" data-i18n="downloads.android_popular">Flagship Mobile App</div>
+          <div class="card-header">
+            <i class="fa-brands fa-android platform-icon text-emerald"></i>
+            <div>
+              <h3 class="platform-name" data-i18n="downloads.android_title">Android Mobile</h3>
+              <span class="platform-tag" data-i18n="downloads.android_tag">Google Play Store • Android 8.0+</span>
+            </div>
+          </div>
+          <p class="platform-desc" data-i18n="downloads.android_desc">Your primary pocket companion with 4 glance home-screen widgets, live in-match HUD, and habit streak heatmap.</p>
+          <ul class="platform-features">
+            <li><i class="fa-brands fa-google-play text-emerald"></i> <span data-i18n="downloads.android_feat1">Official Google Play Store Release</span></li>
+            <li><i class="fa-solid fa-check text-emerald"></i> <span data-i18n="downloads.android_feat2">4 Native Android AppWidgets</span></li>
+            <li><i class="fa-solid fa-check text-cyan"></i> <span data-i18n="downloads.android_feat3">Automatic Updates via Play Store</span></li>
+          </ul>
+          <a href="https://play.google.com/store/apps/details?id=com.praythenplay.app" target="_blank" rel="noopener" class="btn btn-emerald btn-block">
+            <i class="fa-brands fa-google-play"></i> <span data-i18n="downloads.android_btn">Get on Google Play</span>
+          </a>
+        </div>
+
+        <!-- Windows Desktop Card -->
+        <div class="download-card glass-panel">
+          <div class="card-header">
+            <i class="fa-brands fa-windows platform-icon text-cyan"></i>
+            <div>
+              <h3 class="platform-name" data-i18n="downloads.win_title">Windows Desktop</h3>
+              <span class="platform-tag" data-i18n="downloads.win_tag">Windows 10 / 11 (64-bit)</span>
+            </div>
+          </div>
+          <p class="platform-desc" data-i18n="downloads.win_desc">Background system tray companion with native notifications, startup launch, and 0% CPU impact.</p>
+          <ul class="platform-features">
+            <li><i class="fa-solid fa-check text-emerald"></i> <span data-i18n="downloads.win_feat1">1-Click Setup Installer (.exe)</span></li>
+            <li><i class="fa-solid fa-check text-emerald"></i> <span data-i18n="downloads.win_feat2">Live tray tooltip countdown</span></li>
+            <li><i class="fa-solid fa-check text-emerald"></i> <span data-i18n="downloads.win_feat3">100% Offline & Zero Lag</span></li>
+          </ul>
+          <a href="downloads/PrayThenPlay-Setup-v2.0.1-x64.exe" class="btn btn-glass btn-block" download>
+            <i class="fa-solid fa-download"></i> <span data-i18n="downloads.win_btn">Download Setup (15.1 MB)</span>
+          </a>
+        </div>
+
+        <!-- Instant Web Simulator Card (Catchy & Prominent) -->
+        <div class="download-card glass-panel web-simulator-card">
+          <div class="simulator-badge" data-i18n="downloads.web_badge">Instant Try • 0 MB</div>
+          <div class="card-header">
+            <i class="fa-solid fa-rocket platform-icon text-amber"></i>
+            <div>
+              <h3 class="platform-name" data-i18n="downloads.web_title">Web Simulator</h3>
+              <span class="platform-tag" data-i18n="downloads.web_tag">Any Browser • Zero Install</span>
+            </div>
+          </div>
+          <p class="platform-desc" data-i18n="downloads.web_desc">Test exactly how the mobile app looks and feels in real time directly in your browser with zero downloads.</p>
+          <ul class="platform-features">
+            <li><i class="fa-solid fa-bolt text-amber"></i> <span data-i18n="downloads.web_feat1">Instant Full App Simulation</span></li>
+            <li><i class="fa-solid fa-gamepad text-cyan"></i> <span data-i18n="downloads.web_feat2">Custom Game Duration Studio</span></li>
+            <li><i class="fa-solid fa-shield-halved text-emerald"></i> <span data-i18n="downloads.web_feat3">Runs 100% offline in browser</span></li>
+          </ul>
+          <a href="app/" class="btn btn-amber btn-block web-app-launch-btn">
+            <i class="fa-solid fa-play"></i> <span data-i18n="downloads.web_btn">Launch Web Simulator</span>
+          </a>
+        </div>
+
+        <!-- GitHub Open Source Codebase Card -->
+        <div class="download-card glass-panel">
+          <div class="card-header">
+            <i class="fa-brands fa-github platform-icon text-white"></i>
+            <div>
+              <h3 class="platform-name" data-i18n="downloads.github_title">Open Source Code</h3>
+              <span class="platform-tag" data-i18n="downloads.github_tag">MIT Licensed • Transparency</span>
+            </div>
+          </div>
+          <p class="platform-desc" data-i18n="downloads.github_desc">Audit our zero-tracking architecture, astronomical algorithms, and Flutter codebase directly on GitHub.</p>
+          <ul class="platform-features">
+            <li><i class="fa-solid fa-code text-cyan"></i> <span data-i18n="downloads.github_feat1">100% Auditable & Transparent</span></li>
+            <li><i class="fa-solid fa-lock-open text-emerald"></i> <span data-i18n="downloads.github_feat2">Zero telemetry / tracking code</span></li>
+            <li><i class="fa-solid fa-star text-amber"></i> <span data-i18n="downloads.github_feat3">Star & Fork on GitHub</span></li>
+          </ul>
+          <a href="https://github.com/TryOmar/pray-then-play" target="_blank" rel="noopener" class="btn btn-outline btn-block">
+            <i class="fa-brands fa-github"></i> <span data-i18n="downloads.github_btn">Inspect GitHub Code</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discord Community Section -->
+  <section id="discord" class="section">
+    <div class="container">
+      <div class="discord-card glass-panel">
+        <div>
+          <div style="font-size: 12px; font-weight: 800; color: #7289DA; margin-bottom: 8px;">
+            <i class="fa-brands fa-discord"></i> <span data-i18n="discord.tag">COMMUNITY & SQUADS</span>
+          </div>
+          <h2 style="font-size: 28px; margin-bottom: 12px;" data-i18n="discord.title">Squad up before Salah</h2>
+          <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;" data-i18n="discord.desc">
+            Join thousands of Muslim gamers worldwide. Squad up for ranked matches, get Adhan reminders from our Discord bot in squad voice channels, and track community streaks.
+          </p>
+          <div style="display: flex; gap: 16px; margin-bottom: 24px; font-size: 13.5px; font-weight: 600; flex-wrap: wrap;">
+            <span><i class="fa-solid fa-users text-emerald"></i> <span data-i18n="discord.feat_lfg">LFG Matchmaking</span></span>
+            <span><i class="fa-solid fa-bell text-amber"></i> <span data-i18n="discord.feat_alerts">Adhan Alerts</span></span>
+            <span><i class="fa-solid fa-headset text-cyan"></i> <span data-i18n="discord.feat_voice">Voice Lounges</span></span>
+          </div>
+          <a href="https://discord.gg/FKVAh24ycG" target="_blank" rel="noopener" class="btn btn-discord btn-lg">
+            <i class="fa-brands fa-discord"></i> <span data-i18n="discord.btn">Join Discord Sanctuary</span>
+          </a>
+        </div>
+
+        <div style="background: #2B2D31; padding: 18px; border-radius: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <img src="assets/images/logo_icon.png" alt="Bot" style="width: 32px; height: 32px; border-radius: 50%;" />
+            <div>
+              <strong style="font-size: 13px; color: #FFF;" data-i18n="discord.bot_title">Pray Then Play Bot</strong>
+              <span style="background: #5865F2; color: #FFF; font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 3px; margin-left: 4px;" data-i18n="discord.bot_badge">BOT</span>
+            </div>
+          </div>
+          <div class="discord-bot-msg-box" style="background: #1E1F22; border-left: 4px solid #10B981; padding: 12px; border-radius: 4px;">
+            <div id="discordSalahTitle" style="font-size: 13px; font-weight: 700; color: #10B981; margin-bottom: 4px;">Salah Reminder: Asr (4:36 PM)</div>
+            <p id="discordAdhanCityMsg" style="font-size: 12px; color: #DBDEE1;">Adhan has commenced for Cairo, Egypt. Wrap up your matches and prepare for prayer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions Section -->
+  <section id="faq" class="section">
+    <div class="container max-w-4xl">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="faq.tag">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="section-title" data-i18n="faq.title">Everything you need to know</h2>
+      </div>
+
+      <div class="faq-accordion">
+        <details class="faq-item glass-panel" open>
+          <summary class="faq-question">
+            <span data-i18n="faq.q1">How does the Queue Safety algorithm calculate match safety?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            <p data-i18n="faq.a1">The app adds the estimated game mode duration plus your chosen buffer (e.g. 10m for Wudu & Sunnah) and compares the sum against the minutes remaining until the next Adhan. If a match would overlap with prayer, you get instant clear color-coded verdicts (Safe, Caution, or Risky).</p>
+          </div>
+        </details>
+
+        <details class="faq-item glass-panel">
+          <summary class="faq-question">
+            <span data-i18n="faq.q2">Which calculation methods and Madhabs are supported?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            <p data-i18n="faq.a2">All major authorities worldwide are supported, including Egyptian General Authority of Survey, Muslim World League, Umm Al-Qura, Karachi University, Turkish Diyanet, and ISNA, with both Standard (Shafi'i/Maliki/Hanbali) and Hanafi Asr calculations.</p>
+          </div>
+        </details>
+
+        <details class="faq-item glass-panel">
+          <summary class="faq-question">
+            <span data-i18n="faq.q3">Does the desktop app cause lag or FPS drops in games?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            <p data-i18n="faq.a3">Zero impact. The desktop client runs silently in the system tray consuming 0.0% CPU and less than 40 MB RAM, having zero impact on your framerates in competitive titles like Valorant, CS2, or Warzone.</p>
+          </div>
+        </details>
+
+        <details class="faq-item glass-panel">
+          <summary class="faq-question">
+            <span data-i18n="faq.q4">Is my location or prayer history uploaded to any servers?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            <p data-i18n="faq.a4">Never. Pray Then Play is engineered with a strict privacy-first, offline-first philosophy. All astronomical calculations and habit records run exclusively on your local device.</p>
+          </div>
+        </details>
+
+        <details class="faq-item glass-panel">
+          <summary class="faq-question">
+            <span data-i18n="faq.q5">Can I add custom games or customize mode durations?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            <p data-i18n="faq.a5">Yes! Alongside 20+ built-in presets for popular competitive titles, the app includes a custom game duration studio allowing you to configure custom match times and specific safety margins.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quranic Reflection & Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="ayah-banner glass-panel text-center">
+        <p class="ayah-arabic font-arabic" data-i18n="footer.ayah_ar">حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ</p>
+        <p class="ayah-translation" data-i18n="footer.ayah_translation">"Guard strictly your prayers, especially the middle prayer, and stand before Allah with devotion." (Surah Al-Baqarah 2:238)</p>
+      </div>
+
+      <!-- Subtle Non-Intrusive Community Support Bar -->
+      <div class="footer-sponsors-strip glass-panel">
+        <div class="fss-text-group">
+          <span class="fss-tag"><i class="fa-regular fa-heart text-rose"></i> <span data-i18n="sponsors.footer_tag">100% Free & Open Source</span></span>
+          <p class="fss-desc" data-i18n="sponsors.footer_desc">Support continuous updates, server infrastructure, and cross-platform releases:</p>
+        </div>
+        <div class="fss-actions">
+          <a href="https://github.com/sponsors/TryOmar" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+            <i class="fa-brands fa-github"></i> <span>GitHub Sponsors</span>
+          </a>
+          <a href="https://buymeacoffee.com/tryomar" target="_blank" rel="noopener" class="btn btn-sm btn-emerald">
+            <i class="fa-solid fa-mug-hot"></i> <span>Buy Me a Coffee</span>
+          </a>
+          <a href="https://paypal.me/OmarAbbas905" target="_blank" rel="noopener" class="btn btn-sm btn-glass">
+            <i class="fa-brands fa-paypal text-cyan"></i> <span>PayPal</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="assets/images/logo_icon.png" alt="Logo" class="footer-logo" />
+          <span data-i18n="footer.brand">Pray Then Play • Gaming Salah Companion</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#activities" data-i18n="nav.game_check">Game Check</a>
+          <a href="#planner" data-i18n="nav.planner">Planner</a>
+          <a href="#downloads" data-i18n="nav.downloads">Downloads</a>
+          <a href="#discord" data-i18n="nav.discord">Discord</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="https://github.com/TryOmar/pray-then-play" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+
+        <div class="footer-copy" data-i18n="footer.copy">
+          &copy; 2026 Pray Then Play Ecosystem. Open source under MIT License.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
