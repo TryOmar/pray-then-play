@@ -424,7 +424,7 @@ const Map<String, String> trTranslations = {
   "about_share_title": "Arkadaşlarınızla Paylaşın",
   "about_share_sub": "Bağlantıyı kopyalayıp oyun grubunuza gönderin",
   "about_share_copied": "Paylaşım bağlantısı panoya kopyalandı!",
-  "about_share_message": "🎮 Pray Then Play uygulamasını keşfedin — Müslüman oyuncular için akıllı namaz ve oyun yardımcısı! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Pray Then Play uygulamasını keşfedin — Müslüman oyuncular için akıllı namaz ve oyun yardımcısı! https://pray-then-play.vercel.app/",
   "about_support_title": "Projeye Destek Olun",
   "about_support_desc": "Uygulamamız tamamen ücretsizdir ve reklamsızdır. Sadaka-i cariye olarak destek olabilirsiniz.",
   "about_donate_coffee": "Buy Me a Coffee",

@@ -424,7 +424,7 @@ const Map<String, String> msTranslations = {
   "about_share_title": "Kongsi dengan Rakan",
   "about_share_sub": "Salin pautan untuk menjemput skuad anda",
   "about_share_copied": "Pautan berjaya disalin!",
-  "about_share_message": "🎮 Jom cuba Pray Then Play — teman solat pintar untuk pemain Muslim! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Jom cuba Pray Then Play — teman solat pintar untuk pemain Muslim! https://pray-then-play.vercel.app/",
   "about_support_title": "Sokong Projek",
   "about_support_desc": "Aplikasi ini 100% percuma dan tanpa iklan. Anda boleh menyokongnya sebagai Sedekah Jariyah.",
   "about_donate_coffee": "Buy Me a Coffee",

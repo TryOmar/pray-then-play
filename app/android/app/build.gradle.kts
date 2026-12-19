@@ -38,6 +38,10 @@ android {
                 storeFile = file(storeFileVal)
                 storePassword = storePasswordVal
             } else {
+                val isReleaseTask = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+                if (isReleaseTask) {
+                    throw org.gradle.api.GradleException("Release signing config missing: android/key.properties not found or incomplete.")
+                }
                 initWith(signingConfigs.getByName("debug"))
             }
         }
@@ -47,7 +51,7 @@ android {
         // Production Unique Application ID for Google Play
         applicationId = "com.praythenplay.app"
         minSdk = flutter.minSdkVersion
-        targetSdk = 35
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true

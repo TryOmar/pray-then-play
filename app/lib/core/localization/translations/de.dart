@@ -424,7 +424,7 @@ const Map<String, String> deTranslations = {
   "about_share_title": "Mit Freunden teilen",
   "about_share_sub": "Link kopieren und im Gaming-Squad teilen",
   "about_share_copied": "Link in die Zwischenablage kopiert!",
-  "about_share_message": "🎮 Entdecke Pray Then Play — der smarte Gebetsbegleiter für muslimische Gamer! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Entdecke Pray Then Play — der smarte Gebetsbegleiter für muslimische Gamer! https://pray-then-play.vercel.app/",
   "about_support_title": "Projekt unterstützen",
   "about_support_desc": "Die App ist 100% kostenlos und werbefrei. Du kannst das Projekt als Sadaqah Jariyah unterstützen.",
   "about_donate_coffee": "Buy Me a Coffee",

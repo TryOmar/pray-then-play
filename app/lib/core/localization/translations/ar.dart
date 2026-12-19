@@ -424,7 +424,7 @@ const Map<String, String> arTranslations = {
   "about_share_title": "شارك التطبيق مع أصدقائك",
   "about_share_sub": "انسخ رابط التطبيق وشاركه في سيرفرات اللعب",
   "about_share_copied": "تم نسخ رابط المشاركة إلى الحافظة!",
-  "about_share_message": "🎮 جرّب تطبيق Pray Then Play — رفيق الصلاة الذكي للجيمرز المسلمين للحفاظ على الصلاة في وقتها! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 جرّب تطبيق Pray Then Play — رفيق الصلاة الذكي للجيمرز المسلمين للحفاظ على الصلاة في وقتها! https://pray-then-play.vercel.app/",
   "about_support_title": "ادعم استمرار المشروع",
   "about_support_desc": "تطبيق Pray Then Play مجاني بالكامل، بدون أي إعلانات، ويحترم خصوصيتك ١٠٠٪. إن ساعدك التطبيق في الحفاظ على صلاتك، يمكنك دعمه كصدقة جارية لتغطية تكاليف التطوير.",
   "about_donate_coffee": "ادعمنا عبر Buy Me a Coffee",

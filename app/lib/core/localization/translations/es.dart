@@ -424,7 +424,7 @@ const Map<String, String> esTranslations = {
   "about_share_title": "Compartir con Amigos",
   "about_share_sub": "Copia el enlace para invitar a tus compañeros",
   "about_share_copied": "¡Enlace copiado al portapapeles!",
-  "about_share_message": "🎮 ¡Descubre Pray Then Play — el compañero inteligente para gamers musulmanes! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 ¡Descubre Pray Then Play — el compañero inteligente para gamers musulmanes! https://pray-then-play.vercel.app/",
   "about_support_title": "Apoyar el Proyecto",
   "about_support_desc": "La aplicación es 100% gratuita y sin anuncios. Puedes apoyarla como Sadaqah Jariyah.",
   "about_donate_coffee": "Buy Me a Coffee",

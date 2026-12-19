@@ -424,7 +424,7 @@ const Map<String, String> ruTranslations = {
   "about_share_title": "Поделиться с друзьями",
   "about_share_sub": "Скопировать ссылку для игрового отряда",
   "about_share_copied": "Ссылка скопирована в буфер обмена!",
-  "about_share_message": "🎮 Попробуйте Pray Then Play — умный помощник для мусульманских геймеров! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Попробуйте Pray Then Play — умный помощник для мусульманских геймеров! https://pray-then-play.vercel.app/",
   "about_support_title": "Поддержать проект",
   "about_support_desc": "Приложение на 100% бесплатное и без рекламы. Вы можете поддержать его как Садака Джария.",
   "about_donate_coffee": "Buy Me a Coffee",

@@ -60,22 +60,22 @@ class PrayerGamingTimelineWidget extends ConsumerWidget {
                   children: [
                     Text(
                       context.tr('timeline_header').toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textMuted,
-                        letterSpacing: 1.0,
+                        letterSpacing: 0.6,
+                        height: 1.25,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       context.tr('timeline_sub'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
                       style: TextStyle(
                         fontSize: 10,
+                        height: 1.25,
                         color: Theme.of(context).textTheme.bodySmall?.color ??
                             AppColors.textMuted,
                       ),
@@ -223,8 +223,6 @@ class PrayerGamingTimelineWidget extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isCompact = constraints.maxWidth < 420;
-
         final items = prayers.map((prayer) {
           final isNext = nextPrayer?.key == prayer.key;
           final isPast =
@@ -248,7 +246,7 @@ class PrayerGamingTimelineWidget extends ConsumerWidget {
                   : surfaceHighlight.withValues(alpha: 0.35));
 
           final itemContent = Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
             decoration: BoxDecoration(
               color: cardColor,
               borderRadius: BorderRadius.circular(8),
@@ -269,13 +267,13 @@ class PrayerGamingTimelineWidget extends ConsumerWidget {
                     children: [
                       if (isRecorded) ...[
                         Icon(loggedStatus.icon,
-                            size: 10.5, color: loggedStatus.color),
-                        const SizedBox(width: 3),
+                            size: 10, color: loggedStatus.color),
+                        const SizedBox(width: 2),
                       ] else if (isNext) ...[
                         Container(
                           width: 4.5,
                           height: 4.5,
-                          margin: const EdgeInsets.only(right: 3.5),
+                          margin: const EdgeInsets.only(right: 3),
                           decoration: BoxDecoration(
                             color: primaryColor,
                             shape: BoxShape.circle,
@@ -291,7 +289,7 @@ class PrayerGamingTimelineWidget extends ConsumerWidget {
                       Text(
                         context.tr('prayer_${prayer.key.toLowerCase()}'),
                         style: TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 10,
                           fontWeight:
                               (isNext || isRecorded) ? FontWeight.w800 : FontWeight.w600,
                           color: isRecorded
@@ -347,28 +345,11 @@ class PrayerGamingTimelineWidget extends ConsumerWidget {
           );
         }).toList();
 
-        if (isCompact) {
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: items.map((w) {
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: SizedBox(
-                    width: 72,
-                    child: w,
-                  ),
-                );
-              }).toList(),
-            ),
-          );
-        }
-
         return Row(
           children: items.map((w) {
             return Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2.5),
+                padding: const EdgeInsets.symmetric(horizontal: 2.0),
                 child: w,
               ),
             );

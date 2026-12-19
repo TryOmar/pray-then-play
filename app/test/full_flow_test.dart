@@ -54,25 +54,25 @@ void main() {
     await tester.tap(valorantRow);
     await tester.pumpAndSettle();
 
-    final nextBtn2 = find.widgetWithText(ElevatedButton, 'Customize Game Modes (1)');
+    final nextBtn2 = find.widgetWithText(ElevatedButton, 'Next (1)');
     expect(nextBtn2, findsOneWidget);
     await tester.tap(nextBtn2);
     await tester.pumpAndSettle();
 
     // Step 3: Game Modes customization page
-    final nextBtn3 = find.widgetWithText(ElevatedButton, 'Set Protection Buffer');
+    final nextBtn3 = find.widgetWithText(ElevatedButton, 'Next');
     expect(nextBtn3, findsOneWidget);
     await tester.tap(nextBtn3);
     await tester.pumpAndSettle();
 
     // Step 4: Protection Level page
-    final nextBtn4 = find.widgetWithText(ElevatedButton, 'Theme & Visuals');
+    final nextBtn4 = find.widgetWithText(ElevatedButton, 'Next');
     expect(nextBtn4, findsOneWidget);
     await tester.tap(nextBtn4);
     await tester.pumpAndSettle();
 
     // Step 5: Theme selection page -> Finish Setup
-    final finishBtn = find.text('Finish Setup & Enter App');
+    final finishBtn = find.text('Finish');
     expect(finishBtn, findsOneWidget);
     await tester.tap(finishBtn);
     await tester.pumpAndSettle();

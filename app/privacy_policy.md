@@ -1,52 +1,44 @@
 # Privacy Policy for Pray Then Play (PTP)
 
-*Last updated: August 20, 2026*
+*Last updated: December 19, 2026*
 
-**Pray Then Play** ("we", "our", or "us") is dedicated to protecting your privacy. This Privacy Policy explains our practices regarding data collection, usage, and disclosure when you use the **Pray Then Play** mobile application (the "App").
-
----
-
-### 1. Zero Personal Data Collection
-We believe in absolute user privacy. **Pray Then Play does NOT collect, store, transmit, sell, or share any personally identifiable information (PII) with third parties.** There are no user accounts, logins, advertising tracking networks, or third-party analytics SDKs embedded in the App.
+**Pray Then Play** ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how the **Pray Then Play** app handles your information.
 
 ---
 
-### 2. Device Permissions and Usage
-
-The App requests the following device permissions solely to provide core functionality locally on your device:
-
-1. **Location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`)**:
-   - **Purpose**: Used strictly on your local device to calculate accurate astronomical prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) and Qibla direction based on your coordinates.
-   - **Data Handling**: Your GPS coordinates are processed entirely in-memory on your device and are never transmitted to external servers. You may also manually choose a city from the built-in database without granting location access.
-
-2. **Notifications (`POST_NOTIFICATIONS`)**:
-   - **Purpose**: Used to deliver timely prayer reminder alerts and Adhan notifications before and at prayer times.
-   - **Data Handling**: Notifications are scheduled and triggered locally by your device's operating system.
-
-3. **Exact Alarms (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`)**:
-   - **Purpose**: Ensures prayer reminders fire precisely at the calculated prayer and buffer times even when the device is in battery-saving sleep mode.
-
-4. **Boot Completed (`RECEIVE_BOOT_COMPLETED`)**:
-   - **Purpose**: Re-schedules your daily prayer reminders automatically if you restart or reboot your device.
+### 1. No Accounts, Ads, or Tracking
+**Pray Then Play does not require accounts, contain ads, sell personal data, or embed analytics/tracking SDKs.** We do not operate a backend database that stores your profile or prayer history.
 
 ---
 
-### 3. Local Storage
-All your preferences (chosen gaming themes, calculation methods, safety buffer levels, logged prayer records, and custom game profiles) are stored locally in your device's private storage (using Android SharedPreferences / local sandbox). Clearing the App's storage or uninstalling the App permanently deletes this local data.
+### 2. Device Permissions
+- **Location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`):** Optional. Used to calculate accurate astronomical prayer times. You can also select a city manually from the built-in list without granting location permission.
+- **Notifications (`POST_NOTIFICATIONS`):** Used to deliver prayer reminder alerts locally on your device.
+- **Exact Alarms (`SCHEDULE_EXACT_ALARM`):** Optional, user-grantable permission so prayer reminders trigger accurately before and at prayer times.
+- **Boot Completed (`RECEIVE_BOOT_COMPLETED`):** Re-schedules your daily prayer reminders after a device restart.
 
 ---
 
-### 4. Children's Privacy
-Our App does not collect any personal information from anyone, including children under the age of 13.
+### 3. Optional External Network Requests
+Core prayer calculations and habit tracking run locally on your device. In limited fallback cases, the app may make standard HTTPS requests to third-party services:
+- **IP Geolocation Fallback (`ipapi.co`):** Used only if GPS is unavailable and you request automatic location detection.
+- **Reverse Geocoding Fallback (`nominatim.openstreetmap.org`):** Used only when the platform geocoder cannot resolve a city name from coordinates (primarily on desktop/web).
+- **Google Fonts (`fonts.googleapis.com`):** Used to fetch the Outfit UI font when not cached locally.
 
 ---
 
-### 5. Changes to This Privacy Policy
-We may update our Privacy Policy from time to time. Any changes will be reflected with an updated date at the top of this document.
+### 4. Local Storage & Data Deletion
+All preferences, selected games, themes, prayer logs, and saved coordinates are stored strictly on your device using local app storage. Clearing the app's storage or uninstalling the app permanently deletes all local data.
+
+---
+
+### 5. Children's Privacy
+We do not knowingly collect personal information from children under 13.
 
 ---
 
 ### 6. Contact Us
-If you have any questions or suggestions regarding this Privacy Policy, please contact us at:
-- **Email**: `support@praythenplay.com`
-- **Application ID**: `com.praythenplay.app`
+- **Email:** `tryomarabbas@gmail.com`
+- **Website:** https://pray-then-play.vercel.app
+- **Privacy Policy URL:** https://pray-then-play.vercel.app/privacy
+- **Application ID:** `com.praythenplay.app`

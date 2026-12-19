@@ -76,8 +76,8 @@ class LocationService {
     return null;
   }
 
-  /// Get city name from coordinates safely across mobile and desktop
-  static Future<String> getCityName(double lat, double lng) async {
+  /// Get structured city and country from coordinates safely across mobile and desktop
+  static Future<Map<String, String>> getCityAndCountry(double lat, double lng) async {
     // 1. On Android/iOS use native geocoding
     if (!kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
@@ -86,17 +86,16 @@ class LocationService {
         final placemarks = await placemarkFromCoordinates(lat, lng);
         if (placemarks.isNotEmpty) {
           final place = placemarks.first;
-          final city = place.locality ?? place.subAdministrativeArea ?? '';
+          final city = place.locality ?? place.subAdministrativeArea ?? place.administrativeArea ?? '';
           final country = place.country ?? '';
-          if (city.isNotEmpty && country.isNotEmpty) {
-            return '$city, $country';
+          if (city.isNotEmpty || country.isNotEmpty) {
+            return {'city': city.isNotEmpty ? city : country, 'country': country};
           }
-          return city.isNotEmpty ? city : country;
         }
       } catch (_) {}
     }
 
-    // 2. Fallback via free Nominatim OpenStreetMap reverse geocoding on desktop
+    // 2. Fallback via free Nominatim OpenStreetMap reverse geocoding
     try {
       final url = Uri.parse(
           'https://nominatim.openstreetmap.org/reverse?format=json&lat=$lat&lon=$lng&zoom=10');
@@ -107,20 +106,31 @@ class LocationService {
         final data = jsonDecode(res.body);
         final address = data['address'] as Map<String, dynamic>?;
         if (address != null) {
-          final city = address['city'] ??
-              address['town'] ??
-              address['village'] ??
-              address['state'] ??
-              '';
-          final country = address['country'] ?? '';
-          if (city.toString().isNotEmpty && country.toString().isNotEmpty) {
-            return '$city, $country';
+          final city = (address['city'] ??
+                  address['town'] ??
+                  address['village'] ??
+                  address['state'] ??
+                  '')
+              .toString();
+          final country = (address['country'] ?? '').toString();
+          if (city.isNotEmpty || country.isNotEmpty) {
+            return {'city': city.isNotEmpty ? city : country, 'country': country};
           }
-          return city.toString().isNotEmpty ? city.toString() : country.toString();
         }
       }
     } catch (_) {}
 
-    return 'Location ($lat, $lng)';
+    return {'city': 'Location (${lat.toStringAsFixed(2)}, ${lng.toStringAsFixed(2)})', 'country': ''};
+  }
+
+  /// Get display city name from coordinates safely across mobile and desktop
+  static Future<String> getCityName(double lat, double lng) async {
+    final loc = await getCityAndCountry(lat, lng);
+    final city = loc['city'] ?? '';
+    final country = loc['country'] ?? '';
+    if (city.isNotEmpty && country.isNotEmpty && !city.contains(country)) {
+      return '$city, $country';
+    }
+    return city.isNotEmpty ? city : country;
   }
 }

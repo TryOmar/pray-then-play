@@ -198,29 +198,36 @@ class _QueueCheckScreenState extends ConsumerState<QueueCheckScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.timer_outlined,
-                            size: 16, color: AppColors.primaryCyan),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            context.tr('how_long_play').toUpperCase(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textMuted,
-                              letterSpacing: 1.2,
-                            ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.timer_outlined,
+                                  size: 16, color: AppColors.primaryCyan),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  context.tr('how_long_play').toUpperCase(),
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.textMuted,
+                                    letterSpacing: 0.8,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Container(
+                          Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 7, vertical: 2.5),
+                                horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: primaryColor.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
@@ -233,8 +240,6 @@ class _QueueCheckScreenState extends ConsumerState<QueueCheckScreen> {
                                       : context.tr('duration_open'))
                                   : TimeUtils.formatMinutes(
                                       _desiredSessionMinutes!),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w800,
@@ -242,8 +247,8 @@ class _QueueCheckScreenState extends ConsumerState<QueueCheckScreen> {
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Wrap(

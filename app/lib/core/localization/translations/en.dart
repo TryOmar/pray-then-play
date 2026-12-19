@@ -424,7 +424,7 @@ const Map<String, String> enTranslations = {
   "about_share_title": "Share with Your Squad",
   "about_share_sub": "Copy link to invite fellow gamers",
   "about_share_copied": "Share link copied to clipboard!",
-  "about_share_message": "🎮 Check out Pray Then Play — the smart Salah & gaming companion for Muslim gamers! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Check out Pray Then Play — the smart Salah & gaming companion for Muslim gamers! https://pray-then-play.vercel.app/",
   "about_support_title": "Support the Project",
   "about_support_desc": "Pray Then Play is 100% free, forever ad-free, and respects your privacy. If this app helps your Salah, consider supporting its development as Sadaqah Jariyah.",
   "about_donate_coffee": "Buy Me a Coffee",

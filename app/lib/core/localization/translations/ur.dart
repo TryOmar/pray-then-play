@@ -424,7 +424,7 @@ const Map<String, String> urTranslations = {
   "about_share_title": "دوستوں کے ساتھ شیئر کریں",
   "about_share_sub": "ایپ کا لنک کاپی کر کے گیمنگ گروپس میں بھیجیں",
   "about_share_copied": "شیئر لنک کلپ بورڈ پر کاپی ہو گیا!",
-  "about_share_message": "🎮 Pray Then Play آزمائیں — مسلم گیمرز کے لیے نماز کا بہترین ساتھی! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Pray Then Play آزمائیں — مسلم گیمرز کے لیے نماز کا بہترین ساتھی! https://pray-then-play.vercel.app/",
   "about_support_title": "پروجیکٹ کی مدد کریں",
   "about_support_desc": "یہ ایپ 100٪ مفت، اشتہارات سے پاک اور پرائیویسی کا مکمل احترام کرتی ہے۔ آپ صدقہ جاریہ کے طور پر اس کی مدد کر سکتے ہیں۔",
   "about_donate_coffee": "Buy Me a Coffee",

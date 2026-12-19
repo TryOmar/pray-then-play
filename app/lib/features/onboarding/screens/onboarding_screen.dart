@@ -102,11 +102,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
       final position = await LocationService.getCurrentPosition();
       if (position != null) {
-        final city = await LocationService.getCityName(position.latitude, position.longitude);
+        final loc = await LocationService.getCityAndCountry(position.latitude, position.longitude);
         setState(() {
           _latitude = position.latitude;
           _longitude = position.longitude;
-          _cityName = city;
+          _cityName = loc['city'] ?? '';
+          _countryName = loc['country'] ?? '';
           _locationDone = true;
           _locationLoading = false;
         });
@@ -118,6 +119,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             _latitude = ipLoc['latitude'] as double;
             _longitude = ipLoc['longitude'] as double;
             _cityName = ipLoc['city'] as String;
+            _countryName = (ipLoc['country'] as String?) ?? '';
             _locationDone = true;
             _locationLoading = false;
           });
@@ -971,7 +973,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
               child: Text(
                 selectedCount > 0
-                    ? '${context.tr('btn_customize_modes')} ($selectedCount)'
+                    ? '${context.tr('btn_next')} ($selectedCount)'
                     : context.tr('select_min_game'),
                 style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
               ),
@@ -1114,7 +1116,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 foregroundColor: _selectedTheme.buttonTextColor,
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
-              child: Text(context.tr('btn_configure_protection'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              child: Text(context.tr('btn_next'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             ),
           ),
         ],
@@ -1227,7 +1229,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 foregroundColor: _selectedTheme.buttonTextColor,
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
-              child: Text(context.tr('step_theme_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              child: Text(context.tr('btn_next'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             ),
           ),
         ],
@@ -1680,11 +1682,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              context.tr('btn_finish_setup'),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 15,
+                            Flexible(
+                              child: Text(
+                                context.tr('done') == 'Done' ? 'Finish' : context.tr('done'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 15,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 8),

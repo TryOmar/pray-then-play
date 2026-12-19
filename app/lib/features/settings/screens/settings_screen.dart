@@ -103,7 +103,9 @@ class SettingsScreen extends ConsumerWidget {
                     children: [
                       _SettingsTile(
                         icon: Icons.location_on_rounded,
-                        title: '$city, $country',
+                        title: (country.isNotEmpty && !city.toLowerCase().contains(country.toLowerCase()))
+                            ? '$city, $country'
+                            : city,
                         subtitle: StorageService.latitude != null && StorageService.longitude != null
                             ? '${ref.tr('coordinates_label')}: ${StorageService.latitude!.toStringAsFixed(2)}, ${StorageService.longitude!.toStringAsFixed(2)}'
                             : ref.tr('location_configured'),
@@ -147,25 +149,41 @@ class SettingsScreen extends ConsumerWidget {
                         subtitle: is24Hour
                             ? ref.tr('time_format_24')
                             : ref.tr('time_format_12'),
-                        trailing: Switch.adaptive(
-                          value: is24Hour,
-                          activeThumbColor: currentTheme.buttonTextColor,
-                          activeTrackColor: currentTheme.primaryAccent,
-                          inactiveTrackColor: currentTheme.surfaceHighlight
-                              .withValues(alpha: 0.6),
-                          inactiveThumbColor: currentTheme.textMuted,
-                          trackOutlineColor:
-                              WidgetStateProperty.resolveWith((states) =>
-                                  states.contains(WidgetState.selected)
-                                      ? Colors.transparent
-                                      : currentTheme.borderColor
-                                          .withValues(alpha: 0.5)),
-                          trackOutlineWidth: WidgetStateProperty.all(1.0),
-                          onChanged: (val) {
-                            ref
-                                .read(timeFormatIs24HourProvider.notifier)
-                                .set24Hour(val);
-                          },
+                        trailing: Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            color: currentTheme.surfaceHighlight.withValues(alpha: 0.45),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: currentTheme.borderColor.withValues(alpha: 0.5),
+                              width: 1,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _TimeFormatSegment(
+                                label: '12h',
+                                selected: !is24Hour,
+                                accentColor: currentTheme.primaryAccent,
+                                selectedTextColor: currentTheme.buttonTextColor,
+                                unselectedTextColor: currentTheme.textMuted,
+                                onTap: () => ref
+                                    .read(timeFormatIs24HourProvider.notifier)
+                                    .set24Hour(false),
+                              ),
+                              _TimeFormatSegment(
+                                label: '24h',
+                                selected: is24Hour,
+                                accentColor: currentTheme.primaryAccent,
+                                selectedTextColor: currentTheme.buttonTextColor,
+                                unselectedTextColor: currentTheme.textMuted,
+                                onTap: () => ref
+                                    .read(timeFormatIs24HourProvider.notifier)
+                                    .set24Hour(true),
+                              ),
+                            ],
+                          ),
                         ),
                         onTap: () {
                           ref
@@ -819,10 +837,15 @@ class SettingsScreen extends ConsumerWidget {
                   try {
                     final pos = await LocationService.getCurrentPosition();
                     if (pos != null) {
-                      final city = await LocationService.getCityName(pos.latitude, pos.longitude);
-                      await StorageService.setLocation(pos.latitude, pos.longitude, city);
+                      final loc = await LocationService.getCityAndCountry(pos.latitude, pos.longitude);
+                      final cityName = loc['city'] ?? '';
+                      final countryName = loc['country'] ?? '';
+                      await StorageService.setLocation(pos.latitude, pos.longitude, cityName, country: countryName);
+                      final displayCity = (countryName.isNotEmpty && !cityName.toLowerCase().contains(countryName.toLowerCase()))
+                          ? '$cityName, $countryName'
+                          : cityName;
                       if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ref.trFormat('location_updated_format', {'city': city}))));
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ref.trFormat('location_updated_format', {'city': displayCity}))));
                       }
                     } else {
                       final ipLoc = await LocationService.fetchIpLocation();
@@ -1406,6 +1429,49 @@ class _SettingsToggle extends StatelessWidget {
       trailing: Switch(
         value: value,
         onChanged: onChanged,
+      ),
+    );
+  }
+}
+
+class _TimeFormatSegment extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final Color accentColor;
+  final Color selectedTextColor;
+  final Color unselectedTextColor;
+  final VoidCallback onTap;
+
+  const _TimeFormatSegment({
+    required this.label,
+    required this.selected,
+    required this.accentColor,
+    required this.selectedTextColor,
+    required this.unselectedTextColor,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: selected ? accentColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(7),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: selected ? selectedTextColor : unselectedTextColor,
+          ),
+        ),
       ),
     );
   }

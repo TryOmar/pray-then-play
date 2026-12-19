@@ -424,7 +424,7 @@ const Map<String, String> idTranslations = {
   "about_share_title": "Bagikan dengan Teman",
   "about_share_sub": "Salin tautan untuk mengundang skuad Anda",
   "about_share_copied": "Tautan berhasil disalin!",
-  "about_share_message": "🎮 Coba Pray Then Play — pendamping sholat pintar untuk gamer Muslim! https://tryomar.github.io/pray-then-play-website/",
+  "about_share_message": "🎮 Coba Pray Then Play — pendamping sholat pintar untuk gamer Muslim! https://pray-then-play.vercel.app/",
   "about_support_title": "Dukung Proyek",
   "about_support_desc": "Aplikasi ini 100% gratis dan bebas iklan. Anda dapat mendukungnya sebagai Sedekah Jariyah.",
   "about_donate_coffee": "Buy Me a Coffee",
