@@ -34,7 +34,7 @@ pray-then-play/
 
 | Directory | Description | Key Entry |
 | :--- | :--- | :--- |
-| [`app/`](app) | Flutter `2.0.1+3` client with Smart Queue Check, 4 Android widgets, 11 themes, 10 languages & Windows tray support | `app/pubspec.yaml` |
+| [`app/`](app) | Flutter `2.0.2+4` client with Smart Queue Check, 4 Android widgets, 11 themes, 10 languages & Windows tray support | `app/pubspec.yaml` |
 | [`website/`](website) | Static landing page, store-ready `privacy.html`, and live web companion | `website/index.html` |
 | [`discord/`](discord) | Discord server architect scripts, onboarding, embeds & bot | `discord/package.json` |
 | [`marketing/`](marketing) | Logos, game icons, Play Store screenshots & hero banners | `marketing/generate_store_assets.py` |
