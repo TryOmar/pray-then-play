@@ -10,7 +10,7 @@ import argparse
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
-DEFAULT_SA = r"D:\Projects\Products\chess-speed-ecosystem\tools\play-store\play-service-account.json"
+DEFAULT_SA = r"D:\Projects\Products\_archive\play-store-private\play-service-account.json"
 PKG = "com.praythenplay.app"
 
 SHORT_DESC = "Smart prayer reminders for gamers. Know if you can queue before the next Salah."
