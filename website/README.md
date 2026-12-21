@@ -6,8 +6,8 @@
 
 ### *High-performance landing page, interactive queue safety simulator, and companion portal.*
 
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-emerald?style=for-the-badge)](https://tryomar.github.io/pray-then-play-website/)
-[![Live Web App](https://img.shields.io/badge/Web_App-Live_Companion-00E676?style=for-the-badge&logo=googlechrome&logoColor=black)](https://tryomar.github.io/pray-then-play-website/app/)
+[![Status](https://img.shields.io/badge/Status-Production%20Ready-emerald?style=for-the-badge)](https://pray-then-play.vercel.app/)
+[![Live Web App](https://img.shields.io/badge/Web_App-Live_Companion-00E676?style=for-the-badge&logo=googlechrome&logoColor=black)](https://pray-then-play.vercel.app/app)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
 </div>
@@ -49,7 +49,8 @@ Built with lightweight, zero-dependency HTML5, Vanilla CSS3 (luxury dark-mode gl
 ## Directory Structure
 
 ```
-pray-then-play-website/
+website/
+├── app/                        # Compiled Flutter Web companion app (/app)
 ├── assets/
 │   ├── branding/               # Logos, store banners, and showcase screenshots
 │   ├── flags/                  # 10 authentic vector SVG flag crests
@@ -85,9 +86,13 @@ Navigate to `http://localhost:3000` in your browser.
 
 ## CI/CD Deployment Pipeline
 
-The website utilizes a decoupled GitHub Actions pipeline (`deploy-pages.yml`):
-- **Fast-Path**: Fetches the pre-compiled `pray-then-play-web-bundle.zip` directly from the main App release in ~2 seconds, unzips into `/app/`, and deploys to GitHub Pages in **~20 seconds**.
-- **Fallback-Path**: Automatically compiles Flutter Web on demand if no pre-built release bundle is present.
+The website is deployed directly from the `website/` directory on **Vercel** (`Root Directory: website`, zero build command) with automatic production deploys from `main`.
+The live Flutter Web companion app is built into `website/app/` with:
+
+```bash
+cd app
+flutter build web --release --base-href "/app/"
+```
 
 ---
 

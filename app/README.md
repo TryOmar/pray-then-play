@@ -10,7 +10,7 @@
 [![Dart](https://img.shields.io/badge/Dart-3.5+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Android](https://img.shields.io/badge/Android-Native%20Widgets-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://android.com)
 [![Windows](https://img.shields.io/badge/Windows-Desktop%20%7C%20Tray-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
-[![Web](https://img.shields.io/badge/Web-Live%20Companion-00E676?style=for-the-badge&logo=googlechrome&logoColor=black)](https://tryomar.github.io/pray-then-play-website/app/)
+[![Web](https://img.shields.io/badge/Web-Live%20Companion-00E676?style=for-the-badge&logo=googlechrome&logoColor=black)](https://pray-then-play.vercel.app/app)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
 [Features](#key-capabilities) • [Architecture](#technical-architecture) • [Getting Started](#getting-started) • [Widgets](#native-android-widgets) • [Themes](#11-theme-matrix) • [Localization](#internationalization--rtl-support) • [Ecosystem](#the-pray-then-play-ecosystem)
@@ -357,7 +357,7 @@ flutter build appbundle --release
 flutter build windows --release
 
 # Flutter Web Client
-flutter build web --release --base-href "/pray-then-play-website/app/"
+flutter build web --release --base-href "/app/"
 ```
 
 ---
@@ -381,9 +381,9 @@ Pray Then Play spans multiple repositories and integration points:
 └───────────────────────┘       └───────────────────────┘       └───────────────────────┘
 ```
 
-1. **App Repository (`pray-then-play`)**: Cross-platform Flutter client with widgets and desktop tray.
-2. **Website Repository (`pray-then-play-website`)**: High-performance landing page and interactive simulator.
-3. **Discord System (`pray-then-play-discord`)**: Community Discord bot with automated prayer reminders and queue checking slash commands.
+1. **App (`app/`)**: Cross-platform Flutter client with widgets and desktop tray.
+2. **Website (`website/`)**: Zero-build landing page, interactive simulator, and hosted Flutter Web app deployed on Vercel.
+3. **Discord System (`discord/`)**: Community server setup and publisher scripts.
 
 ---
 

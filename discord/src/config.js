@@ -33,8 +33,8 @@ export const config = {
       'An offline-first spiritual ecosystem empowering Muslim gamers to balance competitive gaming with prayer discipline.',
     links: {
       githubApp: 'https://github.com/TryOmar/pray-then-play',
-      website: 'https://tryomar.github.io/pray-then-play-website/',
-      webApp: 'https://tryomar.github.io/pray-then-play-website/app',
+      website: 'https://pray-then-play.vercel.app/',
+      webApp: 'https://pray-then-play.vercel.app/app',
       releases: 'https://github.com/TryOmar/pray-then-play/releases',
       buyMeACoffee: 'https://buymeacoffee.com/tryomar',
       paypal: 'https://paypal.me/OmarAbbas905',
